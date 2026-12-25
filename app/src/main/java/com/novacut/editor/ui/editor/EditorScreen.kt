@@ -11,9 +11,14 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.compose.animation.*
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -36,6 +41,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.draw.clip
@@ -56,6 +63,7 @@ import androidx.compose.foundation.focusable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import com.novacut.editor.engine.ExportState
 import com.novacut.editor.model.*
 import com.novacut.editor.ui.ClearCutTestTags
@@ -76,11 +84,51 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import com.novacut.editor.R
 import java.io.File
+import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.collect
 
 private const val EXPORT_NOTIFICATION_PERMISSION_PREFS = "export_notification_permission"
 private const val EXPORT_NOTIFICATION_PERMISSION_HANDLED = "handled"
+
+private object PinnacleStudioColors {
+    val BackgroundDeep = Color(0xFF181B22)
+    val PanelSurface = Color(0xFF252A34)
+    val ToolbarSurface = Color(0xFF303643)
+    val ControlButton = Color(0xFF3B4252)
+    val BorderSubtle = Color(0xFF474F60)
+    val ViewportBlack = Color(0xFF0E1014)
+
+    val AccentOrange = Color(0xFFE87718)
+    val AccentOrangeSoft = Color(0x33E87718)
+
+    val ClipVideoBlue = Color(0xFF4E82BC)
+    val ClipOverlayGreen = Color(0xFF6CA445)
+    val ClipAudioTeal = Color(0xFF3B7D7A)
+
+    val PlayheadRed = Color(0xFFE03C2C)
+    val WaveformGreen = Color(0xFF3AD948)
+
+    val TextPrimary = Color(0xFFE8ECF2)
+    val TextSecondary = Color(0xFF9AA3B5)
+}
+
+private enum class PinnacleMediaTab(val label: String, val icon: ImageVector) {
+    MEDIA("Media", Icons.Default.VideoLibrary),
+    EFFECTS("FX & Trans", Icons.Default.AutoAwesome),
+    TEXT("Titles", Icons.Default.TextFields),
+    AUDIO("Audio", Icons.Default.MusicNote)
+}
+
+private data class PinnacleToolTile(
+    val title: String,
+    val subtitle: String,
+    val icon: ImageVector,
+    val accent: Color,
+    val actionId: String,
+    val requiresClip: Boolean = false,
+    val disabledActionId: String? = null
+)
 
 internal fun previewClipForDisplay(
     clips: List<Clip>,
@@ -143,7 +191,6 @@ fun EditorScreen(
         onSettingsUnavailable = { viewModel.showToast(audioMicPermissionRequired) },
     )
 
-    // LUT file picker
     val lutPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
@@ -185,9 +232,6 @@ fun EditorScreen(
         }
     }
 
-    // Sticker image import — direct Photo Picker (ImageOnly) so users don't have
-    // to navigate the full MediaPicker just for a single overlay image. Selected
-    // Photos compatibility is automatic with PickVisualMedia on API 33+.
     val stickerImageLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()
     ) { uri ->
@@ -252,11 +296,8 @@ fun EditorScreen(
         }
     }
 
-    // Reset picker visibility when the user changes clip selection so a previously
-    // open label picker doesn't reappear over a newly selected (or deselected) clip.
     var showClipLabelPicker by remember(state.selectedClipId) { mutableStateOf(false) }
 
-    // Radial menu state
     var showRadialMenu by remember { mutableStateOf(false) }
     var radialMenuPosition by remember { mutableStateOf(Offset.Zero) }
     var isToolPanelExpanded by remember { mutableStateOf(false) }
@@ -266,6 +307,9 @@ fun EditorScreen(
     var predictiveBackProgress by remember { mutableFloatStateOf(0f) }
     var predictiveBackSwipeEdge by remember { mutableIntStateOf(BackEventCompat.EDGE_LEFT) }
 
+    var pinnacleSelectedTab by rememberSaveable { mutableStateOf(PinnacleMediaTab.MEDIA) }
+    var showLandscapeBottomTools by rememberSaveable { mutableStateOf(false) }
+
     val focusRequester = remember { FocusRequester() }
 
     val hasOpenPanel = state.panels.hasOpenPanel || state.selectedEffectId != null || state.editingTextOverlayId != null || state.ai.cutAssistantReview != null
@@ -273,6 +317,7 @@ fun EditorScreen(
     val hasClipSelection = state.selectedClipIds.isNotEmpty()
     val isClipMode = state.selectedClipId != null
     val configuration = LocalConfiguration.current
+    val isPinnacleLandscape = configuration.screenWidthDp > configuration.screenHeightDp
     val adaptiveLayoutDecision = remember(
         configuration.screenWidthDp,
         configuration.screenHeightDp,
@@ -288,8 +333,6 @@ fun EditorScreen(
     }
     val screenHeightDp = configuration.screenHeightDp
     val isCompactEditorHeight = adaptiveLayoutDecision.compactTimeline || screenHeightDp < 820
-    // Preview-first sizing keeps frame-dependent edits from starving the video
-    // behind tall timelines, expanded tool rails, or active edge/slide drags.
     val isTrimToolActive = state.currentTool == EditorTool.TRIM
     val previewFirstLayout = remember(
         adaptiveLayoutDecision.paneMode,
@@ -387,10 +430,6 @@ fun EditorScreen(
             state.currentTool != EditorTool.NONE -> viewModel.setTool(EditorTool.NONE)
             state.selectedClipIds.size > 1 -> viewModel.clearMultiSelect()
             state.selectedClipId != null -> viewModel.selectClip(null)
-            // Tier C.13 — predictive back pops one compound nesting level
-            // when no other in-context action consumes the gesture. Root
-            // (depth 0) falls through to the system back-to-home animation
-            // because the predictive handler's `enabled` predicate stops gating it.
             state.compoundNavDepth > 0 -> viewModel.exitCompoundLevel()
         }
     }
@@ -403,7 +442,6 @@ fun EditorScreen(
             }
             consumeEditorBack()
         } catch (_: CancellationException) {
-            // The gesture was cancelled before commit; editor state has not changed.
         } finally {
             predictiveBackProgress = 0f
         }
@@ -421,9 +459,6 @@ fun EditorScreen(
         if (state.selectedClipId == null) showClipLabelPicker = false
     }
 
-    // The requested project is not in the database. It used to be recreated blank under
-    // the same id, so the user saw an empty timeline where their work had been and no
-    // explanation. There is one way out of this dialog: back to the projects list.
     if (state.projectNotFound) {
         AlertDialog(
             onDismissRequest = {},
@@ -437,9 +472,6 @@ fun EditorScreen(
         )
     }
 
-    // The project opened, but not all of it came back. Saving is paused until the user
-    // picks, because the alternative is an autosave quietly writing the truncation over
-    // the only file that still has the missing pieces. There is no dismiss action.
     state.partialRestore?.let { report ->
         AlertDialog(
             onDismissRequest = {},
@@ -511,10 +543,10 @@ fun EditorScreen(
         LocalLayoutMode provides layoutMode,
         com.novacut.editor.ui.theme.LocalHapticsEnabled provides hapticsEnabled,
     ) {
-    Box(modifier = Modifier
+    Box(modifier = modifier
         .fillMaxSize()
         .testTag(ClearCutTestTags.EDITOR_SCREEN)
-        .background(semanticColors.surfaceBase)
+        .background(if (isPinnacleLandscape) PinnacleStudioColors.BackgroundDeep else semanticColors.surfaceBase)
         .graphicsLayer {
             val direction = if (predictiveBackSwipeEdge == BackEventCompat.EDGE_RIGHT) {
                 1f
@@ -531,82 +563,65 @@ fun EditorScreen(
         .onKeyEvent { event ->
             if (event.type == KeyEventType.KeyDown) {
                 when {
-                    // Space = play/pause
                     event.key == Key.Spacebar -> { viewModel.togglePlayPause(); true }
-                    // Shift+Delete/Backspace = lift clip (remove, leave the gap)
                     (event.key == Key.Delete || event.key == Key.Backspace) && event.isShiftPressed -> {
                         if (state.selectedClipId != null) {
                             viewModel.liftSelectedClip()
                             true
                         } else false
                     }
-                    // Delete/Backspace = ripple delete clip (remove, close the gap)
                     event.key == Key.Delete || event.key == Key.Backspace -> {
                         if (state.selectedClipId != null) {
                             viewModel.deleteSelectedClip()
                             true
                         } else false
                     }
-                    // M = add marker
                     event.key == Key.M && !event.isCtrlPressed -> { viewModel.addTimelineMarker(); true }
-                    // Z = undo (Ctrl+Z)
                     event.key == Key.Z && event.isCtrlPressed && !event.isShiftPressed -> { viewModel.undo(); true }
-                    // Shift+Z or Ctrl+Y = redo
                     (event.key == Key.Z && event.isCtrlPressed && event.isShiftPressed) ||
                     (event.key == Key.Y && event.isCtrlPressed) -> { viewModel.redo(); true }
-                    // Shift+Arrow = nudge selected clip by 100 ms; Ctrl+Shift = 1 second.
                     event.key == Key.DirectionLeft && event.isShiftPressed && state.selectedClipId != null -> {
                         nudgeSelectedClip(if (event.isCtrlPressed) -1000L else -100L)
                     }
                     event.key == Key.DirectionRight && event.isShiftPressed && state.selectedClipId != null -> {
                         nudgeSelectedClip(if (event.isCtrlPressed) 1000L else 100L)
                     }
-                    // Left arrow = seek back 1s
                     event.key == Key.DirectionLeft && !event.isCtrlPressed -> {
                         viewModel.seekTo((playheadMs - 1000).coerceAtLeast(0))
                         true
                     }
-                    // Right arrow = seek forward 1s
                     event.key == Key.DirectionRight && !event.isCtrlPressed -> {
                         viewModel.seekTo(playheadMs + 1000)
                         true
                     }
-                    // Ctrl+Left = seek back 5s
                     event.key == Key.DirectionLeft && event.isCtrlPressed -> {
                         viewModel.seekTo((playheadMs - 5000).coerceAtLeast(0))
                         true
                     }
-                    // Ctrl+Right = seek forward 5s
                     event.key == Key.DirectionRight && event.isCtrlPressed -> {
                         viewModel.seekTo(playheadMs + 5000)
                         true
                     }
-                    // + or = key = zoom in
                     event.key == Key.Equals || event.key == Key.NumPadAdd -> {
                         viewModel.setZoomLevel((state.zoomLevel * 1.33f).coerceAtMost(10f))
                         true
                     }
-                    // - key = zoom out
                     event.key == Key.Minus || event.key == Key.NumPadSubtract -> {
                         viewModel.setZoomLevel((state.zoomLevel * 0.75f).coerceAtLeast(0.1f))
                         true
                     }
-                    // S = split at playhead
                     event.key == Key.S && !event.isCtrlPressed -> {
                         viewModel.splitAtPlayhead()
                         true
                     }
-                    // Ctrl+S = save project
                     event.key == Key.S && event.isCtrlPressed -> {
                         viewModel.saveProject()
                         true
                     }
-                    // C = copy effects
                     event.key == Key.C && event.isCtrlPressed -> {
                         viewModel.copyClipEffects()
                         true
                     }
-                    // V = paste effects
                     event.key == Key.V && event.isCtrlPressed -> {
                         viewModel.pasteClipEffects()
                         true
@@ -616,9 +631,6 @@ fun EditorScreen(
             } else false
         }
     ) {
-        // v3.69 DESKTOP layout — fixed 260 dp left sidebar (Media Bin + quick
-        // actions + v3.69 hub entry). Absent on PHONE / ONE_HANDED so the
-        // existing layout is untouched when no desktop surface is present.
         val compactDesktop = layoutMode == LayoutMode.DESKTOP &&
             !isImmersivePreview &&
             configuration.screenWidthDp < 600
@@ -777,7 +789,6 @@ fun EditorScreen(
 
             val hasClips = state.tracks.any { it.clips.isNotEmpty() }
             if (!isImmersivePreview) {
-                // Compact creator bar: project identity, persistence state, history, and export.
                 EditorTopBar(
                     projectName = state.project.name,
                     onRename = viewModel::renameProject,
@@ -803,10 +814,408 @@ fun EditorScreen(
                     onOpenHistory = viewModel::showUndoHistory,
                     onOpenSnapshots = viewModel::showSnapshotHistory,
                     onApplyCutList = { viewModel.applyCutList(it) },
+                    pinnacleStyle = isPinnacleLandscape,
                 )
+            }
 
-                // Empty project onboarding hint
-                if (!hasClips && !hasOpenPanel) {
+            if (isPinnacleLandscape && !isImmersivePreview) {
+                Row(
+                    modifier = editorPinnacleTopWorkspaceModifier()
+                        .padding(horizontal = 2.dp, vertical = 2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    PinnacleMediaLibraryPanel(
+                        selectedTab = pinnacleSelectedTab,
+                        isClipSelected = isClipMode,
+                        onTabSelected = { pinnacleSelectedTab = it },
+                        onAction = editorOnAction,
+                        onVoiceover = viewModel::showVoiceoverPanel,
+                        modifier = editorPinnacleMediaPanelModifier()
+                    )
+
+                    Column(
+                        modifier = editorPinnaclePreviewPanelModifier()
+                            .background(PinnacleStudioColors.PanelSurface)
+                            .border(1.dp, PinnacleStudioColors.BackgroundDeep)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(24.dp)
+                                .background(PinnacleStudioColors.ToolbarSurface)
+                                .padding(horizontal = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Text("Source", color = PinnacleStudioColors.TextSecondary, fontSize = 10.sp)
+                                Text(
+                                    "Timeline",
+                                    color = PinnacleStudioColors.AccentOrange,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                            Text(
+                                text = "TC ${formatPinnacleTimecode(playheadMs, state.project.frameRate)}",
+                                color = PinnacleStudioColors.TextPrimary,
+                                fontSize = 10.sp,
+                                fontFamily = FontFamily.Monospace
+                            )
+                        }
+
+                        Box(
+                            modifier = editorPreviewModifier(
+                                immersivePreview = false,
+                                previewMinHeight = 0.dp
+                            )
+                                .background(PinnacleStudioColors.ViewportBlack)
+                                .pointerInput(Unit) {
+                                    detectTapGestures(
+                                        onLongPress = { offset ->
+                                            radialMenuPosition = offset
+                                            showRadialMenu = true
+                                        }
+                                    )
+                                }
+                        ) {
+                            if (!hasClips && !hasOpenPanel) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(12.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+                                    Icon(
+                                        Icons.Default.VideoLibrary,
+                                        contentDescription = null,
+                                        tint = PinnacleStudioColors.AccentOrange,
+                                        modifier = Modifier.size(26.dp)
+                                    )
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(
+                                        stringResource(R.string.editor_empty_title),
+                                        color = PinnacleStudioColors.TextPrimary,
+                                        style = MaterialTheme.typography.titleSmall,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    Spacer(Modifier.height(8.dp))
+                                    val emptyAddMediaLabel = stringResource(R.string.editor_add_media)
+                                    Row(
+                                        modifier = Modifier
+                                            .height(34.dp)
+                                            .clip(RoundedCornerShape(4.dp))
+                                            .background(PinnacleStudioColors.AccentOrange)
+                                            .clickable(onClick = viewModel::showMediaPicker)
+                                            .padding(horizontal = 14.dp)
+                                            .testTag(ClearCutTestTags.EDITOR_EMPTY_ADD_MEDIA)
+                                            .semantics { contentDescription = emptyAddMediaLabel },
+                                        horizontalArrangement = Arrangement.Center,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Add,
+                                            contentDescription = null,
+                                            tint = Color.White,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Spacer(Modifier.width(4.dp))
+                                        Text(
+                                            text = emptyAddMediaLabel,
+                                            color = Color.White,
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                    }
+                                }
+                            } else {
+                                PreviewPanel(
+                                    engine = viewModel.engine,
+                                    playheadMs = playheadMs,
+                                    totalDurationMs = state.totalDurationMs,
+                                    isPlaying = state.isPlaying,
+                                    isPlaybackRequested = state.isPlaybackRequested,
+                                    isLooping = state.isLooping,
+                                    aspectRatio = state.project.aspectRatio,
+                                    frameRate = state.project.frameRate,
+                                    onTogglePlayback = viewModel::togglePlayback,
+                                    onToggleLoop = viewModel::toggleLoop,
+                                    onSeek = viewModel::seekTo,
+                                    selectedClipId = state.selectedClipId,
+                                    currentTimelineClip = previewClipAtPlayhead,
+                                    nextTimelineClip = nextPreviewClip,
+                                    imageOverlays = state.imageOverlays,
+                                    textOverlays = state.textOverlays,
+                                    captions = allCaptions,
+                                    onOpenMediaManager = viewModel::showMediaManager,
+                                    jumpToContentMs = previewRecoveryTargetMs,
+                                    onJumpToContent = viewModel::seekTo,
+                                    onPreviewTransformStarted = { viewModel.beginTransformChange() },
+                                    onPreviewTransformEnded = { viewModel.endTransformChange() },
+                                    onPreviewTransformChanged = { dx, dy, scaleChange, rotationChange ->
+                                        val clip = selectedClip ?: return@PreviewPanel
+                                        viewModel.setClipTransform(
+                                            clipId = clip.id,
+                                            positionX = clip.positionX + dx / 500f,
+                                            positionY = clip.positionY + dy / 500f,
+                                            scaleX = (clip.scaleX * scaleChange),
+                                            scaleY = (clip.scaleY * scaleChange),
+                                            rotation = clip.rotation + rotationChange
+                                        )
+                                    },
+                                    showScopesButton = true,
+                                    onToggleScopes = viewModel::toggleScopes,
+                                    showCompositionGuides = showCompositionGuides,
+                                    onToggleCompositionGuides = { showCompositionGuides = !showCompositionGuides },
+                                    isFullscreenPreview = isImmersivePreview,
+                                    onToggleFullscreenPreview = {
+                                        isImmersivePreview = !isImmersivePreview
+                                        showRadialMenu = false
+                                    },
+                                    isSplitPreviewEnabled = state.isSplitPreviewEnabled,
+                                    onToggleSplitPreview = viewModel::toggleSplitPreview,
+                                    hasActiveEffects = selectedClip?.effects?.any { it.enabled } == true ||
+                                        selectedClip?.colorGrade != null ||
+                                        selectedClip?.flipHorizontal == true || selectedClip?.flipVertical == true,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
+
+                            rollPreview?.let { roll ->
+                                RollTwoUpInset(
+                                    preview = roll,
+                                    loadFrame = viewModel::rollFrame,
+                                    modifier = Modifier.align(Alignment.TopCenter),
+                                )
+                            }
+
+                            if (showRadialMenu) {
+                                RadialActionMenu(
+                                    position = radialMenuPosition,
+                                    hasClipSelected = isClipMode,
+                                    hasOpenableCompoundClipSelected = selectedClip?.isCompound == true,
+                                    onAction = { actionId ->
+                                        showRadialMenu = false
+                                        when (actionId) {
+                                            "open_compound" -> selectedClip?.id?.let { viewModel.openCompoundClip(it) }
+                                            "add_media" -> viewModel.showMediaPicker()
+                                            "add_text" -> viewModel.showTextEditor()
+                                            "add_audio" -> viewModel.showMediaPicker()
+                                            "record" -> viewModel.showVoiceoverPanel()
+                                            "snapshot" -> viewModel.createSnapshot()
+                                            "split" -> viewModel.splitClipAtPlayhead()
+                                            "duplicate" -> viewModel.duplicateSelectedClip()
+                                            "effects" -> viewModel.showEffectsPanel()
+                                            "speed" -> viewModel.showSpeedCurveEditor()
+                                            "transform" -> viewModel.showTransformPanel()
+                                            "delete" -> viewModel.deleteSelectedClip()
+                                        }
+                                    },
+                                    onDismiss = { showRadialMenu = false }
+                                )
+                            }
+                        }
+
+                        val frameStepMs = state.project.timelineTimebase.timeMsAt(1L).coerceAtLeast(33L)
+                        PinnaclePreviewTransportBar(
+                            playheadMs = playheadMs,
+                            frameRate = state.project.frameRate,
+                            isPlaying = state.isPlaying,
+                            isFullscreen = isImmersivePreview,
+                            onTogglePlayback = viewModel::togglePlayback,
+                            onStepBackward = {
+                                viewModel.seekTo((playheadMs - frameStepMs).coerceAtLeast(0L))
+                            },
+                            onStepForward = {
+                                val target = (playheadMs + frameStepMs).let {
+                                    if (state.totalDurationMs > 0L) it.coerceAtMost(state.totalDurationMs) else it
+                                }
+                                viewModel.seekTo(target)
+                            },
+                            onToggleFullscreen = {
+                                isImmersivePreview = !isImmersivePreview
+                                showRadialMenu = false
+                            }
+                        )
+                    }
+                }
+
+                Column(
+                    modifier = editorPinnacleBottomTimelineModifier()
+                        .background(PinnacleStudioColors.PanelSurface)
+                ) {
+                    if (state.selectedClipIds.size > 1) {
+                        MultiSelectActionBar(
+                            selectedCount = state.selectedClipIds.size,
+                            hasCopiedEffects = state.copiedEffects.isNotEmpty(),
+                            onDeleteSelected = viewModel::deleteMultiSelectedClips,
+                            onPasteEffects = viewModel::copyEffectsToSelectedClips,
+                            onCancel = viewModel::clearMultiSelect
+                        )
+                    }
+
+                    if (state.compoundNavDepth > 0) {
+                        CompoundNavBreadcrumb(
+                            breadcrumbText = state.compoundBreadcrumbText,
+                            onExit = viewModel::exitCompoundLevel,
+                        )
+                    }
+
+                    PinnacleTimelineToolbar(
+                        canUndo = state.undoStack.isNotEmpty(),
+                        canRedo = state.redoStack.isNotEmpty(),
+                        hasSelectedClip = isClipMode,
+                        isTrimActive = isTrimToolActive,
+                        showBottomTools = showLandscapeBottomTools,
+                        onUndo = viewModel::undo,
+                        onRedo = viewModel::redo,
+                        onSplit = viewModel::splitClipAtPlayhead,
+                        onToggleTrim = {
+                            viewModel.setTool(if (isTrimToolActive) EditorTool.NONE else EditorTool.TRIM)
+                            viewModel.dismissAllPanels()
+                        },
+                        onDelete = viewModel::deleteSelectedClip,
+                        onAddMarker = { viewModel.addTimelineMarker() },
+                        onZoomOut = {
+                            viewModel.setZoomLevel((state.zoomLevel * 0.75f).coerceAtLeast(0.1f))
+                        },
+                        onZoomIn = {
+                            viewModel.setZoomLevel((state.zoomLevel * 1.33f).coerceAtMost(10f))
+                        },
+                        onToggleBottomTools = {
+                            showLandscapeBottomTools = !showLandscapeBottomTools
+                        }
+                    )
+
+                    val shouldShowTimeline = !state.isTimelineCollapsed ||
+                        isClipMode ||
+                        isTrimInteractionActive ||
+                        state.currentTool == EditorTool.MUTE_RANGE
+
+                    if (shouldShowTimeline) {
+                        Timeline(
+                            tracks = orderedTimelineTracks(state.tracks),
+                            textOverlays = state.textOverlays,
+                            playheadMs = playheadMs,
+                            totalDurationMs = state.totalDurationMs,
+                            playheadMsProvider = playheadMsProvider,
+                            zoomLevel = state.zoomLevel,
+                            scrollOffsetMs = state.scrollOffsetMs,
+                            selectedClipId = state.selectedClipId,
+                            isTrimMode = state.currentTool == EditorTool.TRIM,
+                            selectedTimelineRange = state.selectedTimelineRange,
+                            isRangeSelectionMode = state.currentTool == EditorTool.MUTE_RANGE,
+                            onBeginRangeSelection = viewModel::beginTimelineRangeSelection,
+                            onRangeSelectionStarted = viewModel::clearTimelineRangeSelection,
+                            onRangeSelectionChanged = viewModel::updateTimelineRange,
+                            onCancelRangeSelection = { viewModel.setTool(EditorTool.NONE) },
+                            onMuteTimelineRange = viewModel::muteSelectedTimelineRange,
+                            waveforms = if (viewModel.showWaveforms) state.waveforms else emptyMap(),
+                            onClipSelected = viewModel::selectClip,
+                            onTextOverlaySelected = viewModel::editTextOverlay,
+                            onPlayheadMoved = viewModel::seekTo,
+                            onZoomChanged = viewModel::setZoomLevel,
+                            onScrollChanged = viewModel::setScrollOffset,
+                            onTrimChanged = viewModel::trimClip,
+                            onTrimDragStarted = {
+                                isTimelineEditGestureActive = true
+                                viewModel.beginTrim()
+                            },
+                            onTrimDragEnded = {
+                                viewModel.endTrim()
+                                isTimelineEditGestureActive = false
+                            },
+                            onTrimDragCanceled = {
+                                viewModel.cancelTrim()
+                                isTimelineEditGestureActive = false
+                            },
+                            onJumpToSyncFrame = viewModel::jumpToSyncFrame,
+                            onTimelineWidthChanged = viewModel::setTimelineWidth,
+                            onToggleTrackMute = viewModel::toggleTrackMute,
+                            onToggleTrackVisible = viewModel::toggleTrackVisibility,
+                            onToggleTrackLock = viewModel::toggleTrackLock,
+                            onMoveTrack = viewModel::moveTrack,
+                            beatMarkers = state.beatMarkers,
+                            selectedClipIds = state.selectedClipIds,
+                            snapToBeat = viewModel.snapToBeat,
+                            snapToMarker = viewModel.snapToMarker,
+                            markers = state.timelineMarkers,
+                            onAddMarker = { viewModel.addTimelineMarker() },
+                            onMarkerTapped = { marker -> viewModel.seekTo(marker.timeMs) },
+                            onClipLongPress = viewModel::toggleClipMultiSelect,
+                            onOpenCompoundClip = viewModel::openCompoundClip,
+                            onSlideClip = viewModel::slideClip,
+                            onSlipClip = viewModel::slipClip,
+                            onSlideEditStarted = {
+                                isTimelineEditGestureActive = true
+                                viewModel.beginSlideEdit()
+                            },
+                            onSlideEditEnded = {
+                                viewModel.endSlideEdit()
+                                isTimelineEditGestureActive = false
+                            },
+                            onSlideEditCanceled = {
+                                viewModel.cancelSlideEdit()
+                                isTimelineEditGestureActive = false
+                            },
+                            onSlipEditStarted = {
+                                isTimelineEditGestureActive = true
+                                viewModel.beginSlipEdit()
+                            },
+                            onSlipEditEnded = {
+                                viewModel.endSlipEdit()
+                                isTimelineEditGestureActive = false
+                            },
+                            onSlipEditCanceled = {
+                                viewModel.cancelSlipEdit()
+                                isTimelineEditGestureActive = false
+                            },
+                            onToggleTrackCollapsed = viewModel::toggleTrackCollapsed,
+                            onToggleTrackWaveform = viewModel::toggleTrackWaveform,
+                            onCollapseAllTracks = viewModel::collapseAllTracks,
+                            onExpandAllTracks = viewModel::expandAllTracks,
+                            onSetTrackHeight = viewModel::setTrackHeight,
+                            frameDurationMs = state.project.timelineTimebase.timeMsAt(1L).coerceAtLeast(1L),
+                            onSetTrackTimelineOffset = viewModel::setTrackTimelineOffset,
+                            onSetClipAudioSyncOffset = viewModel::setClipAudioSyncOffset,
+                            onScrubStart = viewModel::beginScrub,
+                            onScrubEnd = viewModel::endScrub,
+                            onSplitAtPlayhead = viewModel::splitClipAtPlayhead,
+                            onDeleteSelectedClip = viewModel::deleteSelectedClip,
+                            missingClipIds = remember(state.media.relinkReports) {
+                                state.media.relinkReports
+                                    .filter { it.value.isMissing }
+                                    .keys
+                            },
+                            engine = viewModel.engine,
+                            modifier = editorPinnacleTimelineCanvasModifier(
+                                timelineMinHeight = 84.dp
+                            )
+                        )
+                    }
+
+                    if (showLandscapeBottomTools) {
+                        BottomToolArea(
+                            selectedClipId = state.selectedClipId,
+                            hasCopiedEffects = state.copiedEffects.isNotEmpty(),
+                            textOverlays = state.textOverlays,
+                            onEditTextOverlay = { id -> viewModel.editTextOverlay(id) },
+                            editorMode = state.editorMode,
+                            compactLocked = previewFirstLayout.lockBottomToolArea,
+                            onExpandedChange = { expanded ->
+                                isToolPanelExpanded = expanded
+                            },
+                            onDeleteTextOverlay = { id ->
+                                viewModel.removeTextOverlay(id)
+                            },
+                            onAction = editorOnAction
+                        )
+                    }
+                }
+            } else {
+                if (!isImmersivePreview && !hasClips && !hasOpenPanel) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -876,370 +1285,256 @@ fun EditorScreen(
                         }
                     }
                 }
-            }
 
-            // Preview panel with long-press radial menu. The preview is the
-            // ONLY flexible element in this column: it absorbs whatever the
-            // wrap-content timeline and tool rail leave over, so the rail
-            // always hugs the bottom edge with no dead panel space.
-            if (hasClips || hasOpenPanel || isImmersivePreview) Box(
-                modifier = editorPreviewModifier(
-                    immersivePreview = isImmersivePreview,
-                    previewMinHeight = previewMinHeight,
-                )
-                    .pointerInput(Unit) {
-                        detectTapGestures(
-                            onLongPress = { offset ->
-                                if (!isImmersivePreview) {
-                                    radialMenuPosition = offset
-                                    showRadialMenu = true
+                if (hasClips || hasOpenPanel || isImmersivePreview) Box(
+                    modifier = editorPreviewModifier(
+                        immersivePreview = isImmersivePreview,
+                        previewMinHeight = previewMinHeight,
+                    )
+                        .pointerInput(Unit) {
+                            detectTapGestures(
+                                onLongPress = { offset ->
+                                    if (!isImmersivePreview) {
+                                        radialMenuPosition = offset
+                                        showRadialMenu = true
+                                    }
                                 }
-                            }
-                        )
-                    }
-            ) {
-                PreviewPanel(
-                    engine = viewModel.engine,
-                    playheadMs = playheadMs,
-                    totalDurationMs = state.totalDurationMs,
-                    isPlaying = state.isPlaying,
-                    isPlaybackRequested = state.isPlaybackRequested,
-                    isLooping = state.isLooping,
-                    aspectRatio = state.project.aspectRatio,
-                    frameRate = state.project.frameRate,
-                    onTogglePlayback = viewModel::togglePlayback,
-                    onToggleLoop = viewModel::toggleLoop,
-                    onSeek = viewModel::seekTo,
-                    selectedClipId = state.selectedClipId,
-                    currentTimelineClip = previewClipAtPlayhead,
-                    nextTimelineClip = nextPreviewClip,
-                    imageOverlays = state.imageOverlays,
-                    textOverlays = state.textOverlays,
-                    captions = allCaptions,
-                    onOpenMediaManager = viewModel::showMediaManager,
-                    jumpToContentMs = previewRecoveryTargetMs,
-                    onJumpToContent = viewModel::seekTo,
-                    onPreviewTransformStarted = { viewModel.beginTransformChange() },
-                    onPreviewTransformEnded = { viewModel.endTransformChange() },
-                    onPreviewTransformChanged = { dx, dy, scaleChange, rotationChange ->
-                        val clip = selectedClip ?: return@PreviewPanel
-                        viewModel.setClipTransform(
-                            clipId = clip.id,
-                            positionX = clip.positionX + dx / 500f,
-                            positionY = clip.positionY + dy / 500f,
-                            scaleX = (clip.scaleX * scaleChange),
-                            scaleY = (clip.scaleY * scaleChange),
-                            rotation = clip.rotation + rotationChange
-                        )
-                    },
-                    showScopesButton = true,
-                    onToggleScopes = viewModel::toggleScopes,
-                    showCompositionGuides = showCompositionGuides,
-                    onToggleCompositionGuides = { showCompositionGuides = !showCompositionGuides },
-                    isFullscreenPreview = isImmersivePreview,
-                    onToggleFullscreenPreview = {
-                        isImmersivePreview = !isImmersivePreview
-                        showRadialMenu = false
-                    },
-                    isSplitPreviewEnabled = state.isSplitPreviewEnabled,
-                    onToggleSplitPreview = viewModel::toggleSplitPreview,
-                    hasActiveEffects = selectedClip?.effects?.any { it.enabled } == true ||
-                        selectedClip?.colorGrade != null ||
-                        selectedClip?.flipHorizontal == true || selectedClip?.flipVertical == true,
-                    modifier = Modifier.fillMaxSize()
-                )
-
-                rollPreview?.let { roll ->
-                    RollTwoUpInset(
-                        preview = roll,
-                        loadFrame = viewModel::rollFrame,
-                        modifier = Modifier.align(Alignment.TopCenter),
-                    )
-                }
-
-                if (!isImmersivePreview && showRadialMenu) {
-                    RadialActionMenu(
-                        position = radialMenuPosition,
-                        hasClipSelected = isClipMode,
-                        hasOpenableCompoundClipSelected = selectedClip?.isCompound == true,
-                        onAction = { actionId ->
-                            showRadialMenu = false
-                            when (actionId) {
-                                "open_compound" -> selectedClip?.id?.let { viewModel.openCompoundClip(it) }
-                                "add_media" -> viewModel.showMediaPicker()
-                                "add_text" -> viewModel.showTextEditor()
-                                "add_audio" -> viewModel.showMediaPicker()
-                                "record" -> viewModel.showVoiceoverPanel()
-                                "snapshot" -> viewModel.createSnapshot()
-                                "split" -> viewModel.splitClipAtPlayhead()
-                                "duplicate" -> viewModel.duplicateSelectedClip()
-                                "effects" -> viewModel.showEffectsPanel()
-                                "speed" -> viewModel.showSpeedCurveEditor()
-                                "transform" -> viewModel.showTransformPanel()
-                                "delete" -> viewModel.deleteSelectedClip()
-                            }
-                        },
-                        onDismiss = { showRadialMenu = false }
-                    )
-                }
-            }
-
-            if (!isImmersivePreview) {
-                // Multi-select action bar
-                if (state.selectedClipIds.size > 1) {
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    color = Color.Transparent,
-                    shape = RoundedCornerShape(Radius.xl),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, ClearCutAccents.Peach.copy(alpha = 0.2f))
+                            )
+                        }
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .background(
-                                Brush.horizontalGradient(
-                                    listOf(
-                                        ClearCutAccents.Peach.copy(alpha = 0.18f),
-                                        semanticColors.panelHighest.copy(alpha = 0.96f),
-                                        semanticColors.panel.copy(alpha = 0.98f)
-                                    )
-                                )
-                            )
-                            .padding(horizontal = 14.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.editor_selection),
-                                color = ClearCutAccents.Peach,
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                            Text(
-                                text = stringResource(R.string.editor_selected_count, state.selectedClipIds.size),
-                                color = semanticColors.text,
-                                style = MaterialTheme.typography.titleSmall
-                            )
-                        }
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = ClearCutAccents.Red.copy(alpha = 0.14f),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, ClearCutAccents.Red.copy(alpha = 0.2f))
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .clickable(onClick = viewModel::deleteMultiSelectedClips)
-                                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    Icons.Default.Delete,
-                                    contentDescription = stringResource(R.string.editor_delete_selected),
-                                    tint = ClearCutAccents.Red,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                                Spacer(Modifier.width(6.dp))
-                                Text(
-                                    text = stringResource(R.string.editor_delete),
-                                    color = ClearCutAccents.Red,
-                                    style = MaterialTheme.typography.labelLarge
-                                )
-                            }
-                        }
-                        if (state.copiedEffects.isNotEmpty()) {
-                            Spacer(Modifier.width(6.dp))
-                            Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = ClearCutAccents.Mauve.copy(alpha = 0.14f),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, ClearCutAccents.Mauve.copy(alpha = 0.2f))
-                            ) {
-                                Row(
-                                    modifier = Modifier
-                                        .clickable(onClick = viewModel::copyEffectsToSelectedClips)
-                                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        Icons.Default.ContentPaste,
-                                        contentDescription = stringResource(R.string.tool_paste_effects),
-                                        tint = ClearCutAccents.Mauve,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(
-                                        text = stringResource(R.string.editor_paste_fx),
-                                        color = ClearCutAccents.Mauve,
-                                        style = MaterialTheme.typography.labelLarge
-                                    )
-                                }
-                            }
-                        }
-                        Spacer(Modifier.width(8.dp))
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = semanticColors.surfaceLow.copy(alpha = 0.7f),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, semanticColors.cardStroke)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .clickable(onClick = viewModel::clearMultiSelect)
-                                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.editor_cancel),
-                                    color = semanticColors.subtext,
-                                    style = MaterialTheme.typography.labelLarge
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-
-                if (state.compoundNavDepth > 0) {
-                    CompoundNavBreadcrumb(
-                        breadcrumbText = state.compoundBreadcrumbText,
-                        onExit = viewModel::exitCompoundLevel,
-                    )
-                }
-
-                val shouldShowTimeline = !state.isTimelineCollapsed ||
-                    isClipMode ||
-                    isTrimInteractionActive ||
-                    state.currentTool == EditorTool.MUTE_RANGE
-
-                Column(
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                // Timeline — wraps its track stack between min/max bounds so
-                // the tool rail below stays snug against the timeline content.
-                if (shouldShowTimeline) {
-                    Timeline(
-                        tracks = orderedTimelineTracks(state.tracks),
-                        textOverlays = state.textOverlays,
+                    PreviewPanel(
+                        engine = viewModel.engine,
                         playheadMs = playheadMs,
                         totalDurationMs = state.totalDurationMs,
-                        playheadMsProvider = playheadMsProvider,
-                        zoomLevel = state.zoomLevel,
-                        scrollOffsetMs = state.scrollOffsetMs,
+                        isPlaying = state.isPlaying,
+                        isPlaybackRequested = state.isPlaybackRequested,
+                        isLooping = state.isLooping,
+                        aspectRatio = state.project.aspectRatio,
+                        frameRate = state.project.frameRate,
+                        onTogglePlayback = viewModel::togglePlayback,
+                        onToggleLoop = viewModel::toggleLoop,
+                        onSeek = viewModel::seekTo,
                         selectedClipId = state.selectedClipId,
-                        isTrimMode = state.currentTool == EditorTool.TRIM,
-                        selectedTimelineRange = state.selectedTimelineRange,
-                        isRangeSelectionMode = state.currentTool == EditorTool.MUTE_RANGE,
-                        onBeginRangeSelection = viewModel::beginTimelineRangeSelection,
-                        onRangeSelectionStarted = viewModel::clearTimelineRangeSelection,
-                        onRangeSelectionChanged = viewModel::updateTimelineRange,
-                        onCancelRangeSelection = { viewModel.setTool(EditorTool.NONE) },
-                        onMuteTimelineRange = viewModel::muteSelectedTimelineRange,
-                        waveforms = if (viewModel.showWaveforms) state.waveforms else emptyMap(),
-                        onClipSelected = viewModel::selectClip,
-                        onTextOverlaySelected = viewModel::editTextOverlay,
-                        onPlayheadMoved = viewModel::seekTo,
-                        onZoomChanged = viewModel::setZoomLevel,
-                        onScrollChanged = viewModel::setScrollOffset,
-                        onTrimChanged = viewModel::trimClip,
-                        onTrimDragStarted = {
-                            isTimelineEditGestureActive = true
-                            viewModel.beginTrim()
+                        currentTimelineClip = previewClipAtPlayhead,
+                        nextTimelineClip = nextPreviewClip,
+                        imageOverlays = state.imageOverlays,
+                        textOverlays = state.textOverlays,
+                        captions = allCaptions,
+                        onOpenMediaManager = viewModel::showMediaManager,
+                        jumpToContentMs = previewRecoveryTargetMs,
+                        onJumpToContent = viewModel::seekTo,
+                        onPreviewTransformStarted = { viewModel.beginTransformChange() },
+                        onPreviewTransformEnded = { viewModel.endTransformChange() },
+                        onPreviewTransformChanged = { dx, dy, scaleChange, rotationChange ->
+                            val clip = selectedClip ?: return@PreviewPanel
+                            viewModel.setClipTransform(
+                                clipId = clip.id,
+                                positionX = clip.positionX + dx / 500f,
+                                positionY = clip.positionY + dy / 500f,
+                                scaleX = (clip.scaleX * scaleChange),
+                                scaleY = (clip.scaleY * scaleChange),
+                                rotation = clip.rotation + rotationChange
+                            )
                         },
-                        onTrimDragEnded = {
-                            viewModel.endTrim()
-                            isTimelineEditGestureActive = false
+                        showScopesButton = true,
+                        onToggleScopes = viewModel::toggleScopes,
+                        showCompositionGuides = showCompositionGuides,
+                        onToggleCompositionGuides = { showCompositionGuides = !showCompositionGuides },
+                        isFullscreenPreview = isImmersivePreview,
+                        onToggleFullscreenPreview = {
+                            isImmersivePreview = !isImmersivePreview
+                            showRadialMenu = false
                         },
-                        onTrimDragCanceled = {
-                            viewModel.cancelTrim()
-                            isTimelineEditGestureActive = false
-                        },
-                        onJumpToSyncFrame = viewModel::jumpToSyncFrame,
-                        onTimelineWidthChanged = viewModel::setTimelineWidth,
-                        onToggleTrackMute = viewModel::toggleTrackMute,
-                        onToggleTrackVisible = viewModel::toggleTrackVisibility,
-                        onToggleTrackLock = viewModel::toggleTrackLock,
-                        onMoveTrack = viewModel::moveTrack,
-                        beatMarkers = state.beatMarkers,
-                        selectedClipIds = state.selectedClipIds,
-                        snapToBeat = viewModel.snapToBeat,
-                        snapToMarker = viewModel.snapToMarker,
-                        markers = state.timelineMarkers,
-                        onAddMarker = { viewModel.addTimelineMarker() },
-                        onMarkerTapped = { marker -> viewModel.seekTo(marker.timeMs) },
-                        onClipLongPress = viewModel::toggleClipMultiSelect,
-                        onOpenCompoundClip = viewModel::openCompoundClip,
-                        onSlideClip = viewModel::slideClip,
-                        onSlipClip = viewModel::slipClip,
-                        onSlideEditStarted = {
-                            isTimelineEditGestureActive = true
-                            viewModel.beginSlideEdit()
-                        },
-                        onSlideEditEnded = {
-                            viewModel.endSlideEdit()
-                            isTimelineEditGestureActive = false
-                        },
-                        onSlideEditCanceled = {
-                            viewModel.cancelSlideEdit()
-                            isTimelineEditGestureActive = false
-                        },
-                        onSlipEditStarted = {
-                            isTimelineEditGestureActive = true
-                            viewModel.beginSlipEdit()
-                        },
-                        onSlipEditEnded = {
-                            viewModel.endSlipEdit()
-                            isTimelineEditGestureActive = false
-                        },
-                        onSlipEditCanceled = {
-                            viewModel.cancelSlipEdit()
-                            isTimelineEditGestureActive = false
-                        },
-                        onToggleTrackCollapsed = viewModel::toggleTrackCollapsed,
-                        onToggleTrackWaveform = viewModel::toggleTrackWaveform,
-                        onCollapseAllTracks = viewModel::collapseAllTracks,
-                        onExpandAllTracks = viewModel::expandAllTracks,
-                        onSetTrackHeight = viewModel::setTrackHeight,
-                        frameDurationMs = state.project.timelineTimebase.timeMsAt(1L).coerceAtLeast(1L),
-                        onSetTrackTimelineOffset = viewModel::setTrackTimelineOffset,
-                        onSetClipAudioSyncOffset = viewModel::setClipAudioSyncOffset,
-                        onScrubStart = viewModel::beginScrub,
-                        onScrubEnd = viewModel::endScrub,
-                        onSplitAtPlayhead = viewModel::splitClipAtPlayhead,
-                        onDeleteSelectedClip = viewModel::deleteSelectedClip,
-                        missingClipIds = remember(state.media.relinkReports) {
-                            state.media.relinkReports
-                                .filter { it.value.isMissing }
-                                .keys
-                        },
-                        engine = viewModel.engine,
-                        modifier = Modifier.editorTimelineModifier(
-                            timelineMinHeight = timelineMinHeight,
-                            timelineMaxHeight = timelineMaxHeight,
-                        )
+                        isSplitPreviewEnabled = state.isSplitPreviewEnabled,
+                        onToggleSplitPreview = viewModel::toggleSplitPreview,
+                        hasActiveEffects = selectedClip?.effects?.any { it.enabled } == true ||
+                            selectedClip?.colorGrade != null ||
+                            selectedClip?.flipHorizontal == true || selectedClip?.flipVertical == true,
+                        modifier = Modifier.fillMaxSize()
                     )
+
+                    rollPreview?.let { roll ->
+                        RollTwoUpInset(
+                            preview = roll,
+                            loadFrame = viewModel::rollFrame,
+                            modifier = Modifier.align(Alignment.TopCenter),
+                        )
+                    }
+
+                    if (!isImmersivePreview && showRadialMenu) {
+                        RadialActionMenu(
+                            position = radialMenuPosition,
+                            hasClipSelected = isClipMode,
+                            hasOpenableCompoundClipSelected = selectedClip?.isCompound == true,
+                            onAction = { actionId ->
+                                showRadialMenu = false
+                                when (actionId) {
+                                    "open_compound" -> selectedClip?.id?.let { viewModel.openCompoundClip(it) }
+                                    "add_media" -> viewModel.showMediaPicker()
+                                    "add_text" -> viewModel.showTextEditor()
+                                    "add_audio" -> viewModel.showMediaPicker()
+                                    "record" -> viewModel.showVoiceoverPanel()
+                                    "snapshot" -> viewModel.createSnapshot()
+                                    "split" -> viewModel.splitClipAtPlayhead()
+                                    "duplicate" -> viewModel.duplicateSelectedClip()
+                                    "effects" -> viewModel.showEffectsPanel()
+                                    "speed" -> viewModel.showSpeedCurveEditor()
+                                    "transform" -> viewModel.showTransformPanel()
+                                    "delete" -> viewModel.deleteSelectedClip()
+                                }
+                            },
+                            onDismiss = { showRadialMenu = false }
+                        )
+                    }
                 }
 
-                BottomToolArea(
-                    selectedClipId = state.selectedClipId,
-                    hasCopiedEffects = state.copiedEffects.isNotEmpty(),
-                    textOverlays = state.textOverlays,
-                    onEditTextOverlay = { id -> viewModel.editTextOverlay(id) },
-                    editorMode = state.editorMode,
-                    compactLocked = previewFirstLayout.lockBottomToolArea,
-                    onExpandedChange = { expanded ->
-                        isToolPanelExpanded = expanded
-                    },
-                    onDeleteTextOverlay = { id ->
-                        viewModel.removeTextOverlay(id)
-                    },
-                    onAction = editorOnAction
-                )
+                if (!isImmersivePreview) {
+                    if (state.selectedClipIds.size > 1) {
+                        MultiSelectActionBar(
+                            selectedCount = state.selectedClipIds.size,
+                            hasCopiedEffects = state.copiedEffects.isNotEmpty(),
+                            onDeleteSelected = viewModel::deleteMultiSelectedClips,
+                            onPasteEffects = viewModel::copyEffectsToSelectedClips,
+                            onCancel = viewModel::clearMultiSelect
+                        )
+                    }
+
+                    if (state.compoundNavDepth > 0) {
+                        CompoundNavBreadcrumb(
+                            breadcrumbText = state.compoundBreadcrumbText,
+                            onExit = viewModel::exitCompoundLevel,
+                        )
+                    }
+
+                    val shouldShowTimeline = !state.isTimelineCollapsed ||
+                        isClipMode ||
+                        isTrimInteractionActive ||
+                        state.currentTool == EditorTool.MUTE_RANGE
+
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        if (shouldShowTimeline) {
+                            Timeline(
+                                tracks = orderedTimelineTracks(state.tracks),
+                                textOverlays = state.textOverlays,
+                                playheadMs = playheadMs,
+                                totalDurationMs = state.totalDurationMs,
+                                playheadMsProvider = playheadMsProvider,
+                                zoomLevel = state.zoomLevel,
+                                scrollOffsetMs = state.scrollOffsetMs,
+                                selectedClipId = state.selectedClipId,
+                                isTrimMode = state.currentTool == EditorTool.TRIM,
+                                selectedTimelineRange = state.selectedTimelineRange,
+                                isRangeSelectionMode = state.currentTool == EditorTool.MUTE_RANGE,
+                                onBeginRangeSelection = viewModel::beginTimelineRangeSelection,
+                                onRangeSelectionStarted = viewModel::clearTimelineRangeSelection,
+                                onRangeSelectionChanged = viewModel::updateTimelineRange,
+                                onCancelRangeSelection = { viewModel.setTool(EditorTool.NONE) },
+                                onMuteTimelineRange = viewModel::muteSelectedTimelineRange,
+                                waveforms = if (viewModel.showWaveforms) state.waveforms else emptyMap(),
+                                onClipSelected = viewModel::selectClip,
+                                onTextOverlaySelected = viewModel::editTextOverlay,
+                                onPlayheadMoved = viewModel::seekTo,
+                                onZoomChanged = viewModel::setZoomLevel,
+                                onScrollChanged = viewModel::setScrollOffset,
+                                onTrimChanged = viewModel::trimClip,
+                                onTrimDragStarted = {
+                                    isTimelineEditGestureActive = true
+                                    viewModel.beginTrim()
+                                },
+                                onTrimDragEnded = {
+                                    viewModel.endTrim()
+                                    isTimelineEditGestureActive = false
+                                },
+                                onTrimDragCanceled = {
+                                    viewModel.cancelTrim()
+                                    isTimelineEditGestureActive = false
+                                },
+                                onJumpToSyncFrame = viewModel::jumpToSyncFrame,
+                                onTimelineWidthChanged = viewModel::setTimelineWidth,
+                                onToggleTrackMute = viewModel::toggleTrackMute,
+                                onToggleTrackVisible = viewModel::toggleTrackVisibility,
+                                onToggleTrackLock = viewModel::toggleTrackLock,
+                                onMoveTrack = viewModel::moveTrack,
+                                beatMarkers = state.beatMarkers,
+                                selectedClipIds = state.selectedClipIds,
+                                snapToBeat = viewModel.snapToBeat,
+                                snapToMarker = viewModel.snapToMarker,
+                                markers = state.timelineMarkers,
+                                onAddMarker = { viewModel.addTimelineMarker() },
+                                onMarkerTapped = { marker -> viewModel.seekTo(marker.timeMs) },
+                                onClipLongPress = viewModel::toggleClipMultiSelect,
+                                onOpenCompoundClip = viewModel::openCompoundClip,
+                                onSlideClip = viewModel::slideClip,
+                                onSlipClip = viewModel::slipClip,
+                                onSlideEditStarted = {
+                                    isTimelineEditGestureActive = true
+                                    viewModel.beginSlideEdit()
+                                },
+                                onSlideEditEnded = {
+                                    viewModel.endSlideEdit()
+                                    isTimelineEditGestureActive = false
+                                },
+                                onSlideEditCanceled = {
+                                    viewModel.cancelSlideEdit()
+                                    isTimelineEditGestureActive = false
+                                },
+                                onSlipEditStarted = {
+                                    isTimelineEditGestureActive = true
+                                    viewModel.beginSlipEdit()
+                                },
+                                onSlipEditEnded = {
+                                    viewModel.endSlipEdit()
+                                    isTimelineEditGestureActive = false
+                                },
+                                onSlipEditCanceled = {
+                                    viewModel.cancelSlipEdit()
+                                    isTimelineEditGestureActive = false
+                                },
+                                onToggleTrackCollapsed = viewModel::toggleTrackCollapsed,
+                                onToggleTrackWaveform = viewModel::toggleTrackWaveform,
+                                onCollapseAllTracks = viewModel::collapseAllTracks,
+                                onExpandAllTracks = viewModel::expandAllTracks,
+                                onSetTrackHeight = viewModel::setTrackHeight,
+                                frameDurationMs = state.project.timelineTimebase.timeMsAt(1L).coerceAtLeast(1L),
+                                onSetTrackTimelineOffset = viewModel::setTrackTimelineOffset,
+                                onSetClipAudioSyncOffset = viewModel::setClipAudioSyncOffset,
+                                onScrubStart = viewModel::beginScrub,
+                                onScrubEnd = viewModel::endScrub,
+                                onSplitAtPlayhead = viewModel::splitClipAtPlayhead,
+                                onDeleteSelectedClip = viewModel::deleteSelectedClip,
+                                missingClipIds = remember(state.media.relinkReports) {
+                                    state.media.relinkReports
+                                        .filter { it.value.isMissing }
+                                        .keys
+                                },
+                                engine = viewModel.engine,
+                                modifier = Modifier.editorTimelineModifier(
+                                    timelineMinHeight = timelineMinHeight,
+                                    timelineMaxHeight = timelineMaxHeight,
+                                )
+                            )
+                        }
+
+                        BottomToolArea(
+                            selectedClipId = state.selectedClipId,
+                            hasCopiedEffects = state.copiedEffects.isNotEmpty(),
+                            textOverlays = state.textOverlays,
+                            onEditTextOverlay = { id -> viewModel.editTextOverlay(id) },
+                            editorMode = state.editorMode,
+                            compactLocked = previewFirstLayout.lockBottomToolArea,
+                            onExpandedChange = { expanded ->
+                                isToolPanelExpanded = expanded
+                            },
+                            onDeleteTextOverlay = { id ->
+                                viewModel.removeTextOverlay(id)
+                            },
+                            onAction = editorOnAction
+                        )
+                    }
                 }
             }
         }
 
-        // Bottom sheets / overlays
         if (!isImmersivePreview) EditorPrimaryPanelHost(
             state = state,
             viewModel = viewModel,
@@ -1319,6 +1614,519 @@ fun EditorScreen(
 }
 
 @Composable
+private fun PinnacleMediaLibraryPanel(
+    selectedTab: PinnacleMediaTab,
+    isClipSelected: Boolean,
+    onTabSelected: (PinnacleMediaTab) -> Unit,
+    onAction: (String) -> Unit,
+    onVoiceover: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val toolTiles = remember(selectedTab) {
+        when (selectedTab) {
+            PinnacleMediaTab.MEDIA -> listOf(
+                PinnacleToolTile("Add Media", "Import", Icons.Default.Add, PinnacleStudioColors.AccentOrange, "add_media"),
+                PinnacleToolTile("Media Manager", "Project", Icons.Default.Folder, PinnacleStudioColors.ClipVideoBlue, "media_manager"),
+                PinnacleToolTile("PIP Layout", "Overlay", Icons.Default.Layers, PinnacleStudioColors.ClipVideoBlue, "pip", requiresClip = true, disabledActionId = "pip_disabled"),
+                PinnacleToolTile("Transform", "Scale / Pos", Icons.Default.Crop, PinnacleStudioColors.ClipVideoBlue, "transform"),
+                PinnacleToolTile("Speed Curve", "Time", Icons.Default.Speed, PinnacleStudioColors.ClipVideoBlue, "speed"),
+                PinnacleToolTile("Freeze Frame", "Snapshot", Icons.Default.FilterFrames, PinnacleStudioColors.ClipVideoBlue, "freeze")
+            )
+            PinnacleMediaTab.EFFECTS -> listOf(
+                PinnacleToolTile("Transitions", "Mix", Icons.Default.Compare, PinnacleStudioColors.AccentOrange, "transition"),
+                PinnacleToolTile("Effects FX", "Filters", Icons.Default.AutoAwesome, PinnacleStudioColors.AccentOrange, "effects", requiresClip = true, disabledActionId = "effects_disabled"),
+                PinnacleToolTile("Color Grade", "LUTs", Icons.Default.Palette, PinnacleStudioColors.ClipVideoBlue, "color_grade", requiresClip = true, disabledActionId = "color_grade_disabled"),
+                PinnacleToolTile("Masks", "Shape", Icons.Default.AutoFixHigh, PinnacleStudioColors.AccentOrange, "masks", requiresClip = true, disabledActionId = "masks_disabled"),
+                PinnacleToolTile("Chroma Key", "Green Screen", Icons.Default.Tune, PinnacleStudioColors.ClipOverlayGreen, "chroma_key", requiresClip = true, disabledActionId = "chroma_key_disabled"),
+                PinnacleToolTile("AI Studio", "Smart Tools", Icons.Default.AutoAwesome, PinnacleStudioColors.AccentOrange, "ai_hub")
+            )
+            PinnacleMediaTab.TEXT -> listOf(
+                PinnacleToolTile("Add Title", "Text", Icons.Default.Title, PinnacleStudioColors.ClipOverlayGreen, "add_text"),
+                PinnacleToolTile("Templates", "Presets", Icons.Default.TextFields, PinnacleStudioColors.ClipOverlayGreen, "text_templates"),
+                PinnacleToolTile("Captions", "Subtitles", Icons.Default.ClosedCaption, PinnacleStudioColors.ClipOverlayGreen, "captions", requiresClip = true, disabledActionId = "captions_disabled"),
+                PinnacleToolTile("Caption Style", "Gallery", Icons.Default.Palette, PinnacleStudioColors.ClipOverlayGreen, "caption_styles"),
+                PinnacleToolTile("Stickers", "Graphics", Icons.Default.Layers, PinnacleStudioColors.AccentOrange, "stickers"),
+                PinnacleToolTile("Draw", "Sketch", Icons.Default.Brush, PinnacleStudioColors.ClipOverlayGreen, "draw")
+            )
+            PinnacleMediaTab.AUDIO -> listOf(
+                PinnacleToolTile("Add Audio", "Music", Icons.Default.MusicNote, PinnacleStudioColors.ClipAudioTeal, "audio_add"),
+                PinnacleToolTile("Audio Tool", "Volume", Icons.Default.VolumeUp, PinnacleStudioColors.ClipAudioTeal, "audio_tool"),
+                PinnacleToolTile("Audio Mixer", "Channels", Icons.Default.GraphicEq, PinnacleStudioColors.ClipAudioTeal, "audio_mixer"),
+                PinnacleToolTile("Voiceover", "Record", Icons.Default.Mic, PinnacleStudioColors.PlayheadRed, "voiceover_direct"),
+                PinnacleToolTile("Auto Duck", "Balance", Icons.Default.Tune, PinnacleStudioColors.ClipAudioTeal, "auto_duck"),
+                PinnacleToolTile("Denoise", "Clean", Icons.Default.AutoFixHigh, PinnacleStudioColors.ClipAudioTeal, "noise_reduction")
+            )
+        }
+    }
+
+    Column(
+        modifier = modifier
+            .background(PinnacleStudioColors.PanelSurface)
+            .border(1.dp, PinnacleStudioColors.BackgroundDeep)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(36.dp)
+                .background(PinnacleStudioColors.ToolbarSurface),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            PinnacleMediaTab.entries.forEach { tab ->
+                val isSelected = tab == selectedTab
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clickable { onTabSelected(tab) }
+                        .background(if (isSelected) PinnacleStudioColors.PanelSurface else Color.Transparent),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = tab.icon,
+                        contentDescription = tab.label,
+                        tint = if (isSelected) PinnacleStudioColors.AccentOrange else PinnacleStudioColors.TextSecondary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    if (isSelected) {
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .fillMaxWidth()
+                                .height(2.5.dp)
+                                .background(PinnacleStudioColors.AccentOrange)
+                        )
+                    }
+                }
+            }
+        }
+
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            contentPadding = PaddingValues(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxSize()
+        ) {
+            items(toolTiles, key = { "${selectedTab.name}_${it.title}" }) { tile ->
+                val resolvedAction = if (tile.requiresClip && !isClipSelected && tile.disabledActionId != null) {
+                    tile.disabledActionId
+                } else {
+                    tile.actionId
+                }
+                Column(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(PinnacleStudioColors.ControlButton)
+                        .border(1.dp, PinnacleStudioColors.BorderSubtle.copy(alpha = 0.45f), RoundedCornerShape(4.dp))
+                        .clickable {
+                            if (resolvedAction == "voiceover_direct") {
+                                onVoiceover()
+                            } else {
+                                onAction(resolvedAction)
+                            }
+                        }
+                        .padding(horizontal = 6.dp, vertical = 6.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(24.dp)
+                                .clip(RoundedCornerShape(3.dp))
+                                .background(tile.accent.copy(alpha = 0.22f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = tile.icon,
+                                contentDescription = null,
+                                tint = tile.accent,
+                                modifier = Modifier.size(15.dp)
+                            )
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = tile.title,
+                                color = PinnacleStudioColors.TextPrimary,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Medium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = tile.subtitle,
+                                color = PinnacleStudioColors.TextSecondary,
+                                fontSize = 8.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PinnaclePreviewTransportBar(
+    playheadMs: Long,
+    frameRate: Float,
+    isPlaying: Boolean,
+    isFullscreen: Boolean,
+    onTogglePlayback: () -> Unit,
+    onStepBackward: () -> Unit,
+    onStepForward: () -> Unit,
+    onToggleFullscreen: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(36.dp)
+            .background(PinnacleStudioColors.ToolbarSurface)
+            .padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = formatPinnacleTimecode(playheadMs, frameRate),
+            color = PinnacleStudioColors.TextPrimary,
+            fontSize = 10.sp,
+            fontFamily = FontFamily.Monospace,
+            modifier = Modifier
+                .background(PinnacleStudioColors.BackgroundDeep, RoundedCornerShape(3.dp))
+                .padding(horizontal = 6.dp, vertical = 2.dp)
+        )
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            PinnacleSquareIconButton(
+                icon = Icons.Default.SkipPrevious,
+                contentDescription = "Previous Frame",
+                onClick = onStepBackward
+            )
+
+            Box(
+                modifier = Modifier
+                    .size(30.dp)
+                    .clip(CircleShape)
+                    .background(PinnacleStudioColors.AccentOrange)
+                    .clickable(onClick = onTogglePlayback),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                    contentDescription = if (isPlaying) "Pause" else "Play",
+                    tint = Color.White,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+
+            PinnacleSquareIconButton(
+                icon = Icons.Default.SkipNext,
+                contentDescription = "Next Frame",
+                onClick = onStepForward
+            )
+        }
+
+        PinnacleSquareIconButton(
+            icon = if (isFullscreen) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
+            contentDescription = "Fullscreen",
+            onClick = onToggleFullscreen
+        )
+    }
+}
+
+@Composable
+private fun PinnacleTimelineToolbar(
+    canUndo: Boolean,
+    canRedo: Boolean,
+    hasSelectedClip: Boolean,
+    isTrimActive: Boolean,
+    showBottomTools: Boolean,
+    onUndo: () -> Unit,
+    onRedo: () -> Unit,
+    onSplit: () -> Unit,
+    onToggleTrim: () -> Unit,
+    onDelete: () -> Unit,
+    onAddMarker: () -> Unit,
+    onZoomOut: () -> Unit,
+    onZoomIn: () -> Unit,
+    onToggleBottomTools: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(36.dp)
+            .background(PinnacleStudioColors.ToolbarSurface)
+            .border(1.dp, PinnacleStudioColors.BackgroundDeep)
+            .padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            PinnacleSquareIconButton(
+                icon = Icons.AutoMirrored.Filled.Undo,
+                contentDescription = stringResource(R.string.editor_undo),
+                enabled = canUndo,
+                onClick = onUndo
+            )
+            PinnacleSquareIconButton(
+                icon = Icons.AutoMirrored.Filled.Redo,
+                contentDescription = stringResource(R.string.editor_redo),
+                enabled = canRedo,
+                onClick = onRedo
+            )
+
+            Box(
+                modifier = Modifier
+                    .width(1.dp)
+                    .height(18.dp)
+                    .background(PinnacleStudioColors.BorderSubtle)
+            )
+
+            PinnacleSquareIconButton(
+                icon = Icons.Default.ContentCut,
+                contentDescription = stringResource(R.string.tool_split),
+                highlight = hasSelectedClip,
+                onClick = onSplit
+            )
+            PinnacleSquareIconButton(
+                icon = Icons.Default.ContentCopy,
+                contentDescription = "Trim",
+                highlight = isTrimActive,
+                onClick = onToggleTrim
+            )
+            PinnacleSquareIconButton(
+                icon = Icons.Default.Delete,
+                contentDescription = stringResource(R.string.editor_delete),
+                enabled = hasSelectedClip,
+                onClick = onDelete
+            )
+            PinnacleSquareIconButton(
+                icon = Icons.Default.Flag,
+                contentDescription = "Marker",
+                onClick = onAddMarker
+            )
+        }
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .background(PinnacleStudioColors.BackgroundDeep, RoundedCornerShape(3.dp))
+                    .padding(horizontal = 5.dp, vertical = 4.dp)
+            ) {
+                repeat(7) { idx ->
+                    val barColor = when {
+                        idx < 4 -> PinnacleStudioColors.WaveformGreen
+                        idx < 6 -> PinnacleStudioColors.AccentOrange
+                        else -> PinnacleStudioColors.PlayheadRed
+                    }
+                    Box(
+                        modifier = Modifier
+                            .width(4.dp)
+                            .height(6.dp)
+                            .background(if (idx <= 4) barColor else barColor.copy(alpha = 0.25f))
+                    )
+                }
+            }
+
+            PinnacleSquareIconButton(
+                icon = Icons.Default.ZoomOut,
+                contentDescription = "Zoom Out",
+                onClick = onZoomOut
+            )
+            PinnacleSquareIconButton(
+                icon = Icons.Default.ZoomIn,
+                contentDescription = "Zoom In",
+                onClick = onZoomIn
+            )
+            PinnacleSquareIconButton(
+                icon = Icons.Default.Tune,
+                contentDescription = "All Tools",
+                highlight = showBottomTools,
+                onClick = onToggleBottomTools
+            )
+        }
+    }
+}
+
+@Composable
+private fun PinnacleSquareIconButton(
+    icon: ImageVector,
+    contentDescription: String,
+    enabled: Boolean = true,
+    highlight: Boolean = false,
+    onClick: () -> Unit
+) {
+    val bgColor = if (highlight) PinnacleStudioColors.AccentOrangeSoft else PinnacleStudioColors.ControlButton
+    val tint = when {
+        !enabled -> PinnacleStudioColors.TextSecondary.copy(alpha = 0.35f)
+        highlight -> PinnacleStudioColors.AccentOrange
+        else -> PinnacleStudioColors.TextPrimary
+    }
+
+    Box(
+        modifier = Modifier
+            .size(30.dp)
+            .clip(RoundedCornerShape(4.dp))
+            .background(bgColor)
+            .clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            tint = tint,
+            modifier = Modifier.size(16.dp)
+        )
+    }
+}
+
+@Composable
+private fun MultiSelectActionBar(
+    selectedCount: Int,
+    hasCopiedEffects: Boolean,
+    onDeleteSelected: () -> Unit,
+    onPasteEffects: () -> Unit,
+    onCancel: () -> Unit
+) {
+    val semanticColors = LocalClearCutColors.current
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        color = Color.Transparent,
+        shape = RoundedCornerShape(Radius.xl),
+        border = BorderStroke(1.dp, ClearCutAccents.Peach.copy(alpha = 0.2f))
+    ) {
+        Row(
+            modifier = Modifier
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            ClearCutAccents.Peach.copy(alpha = 0.18f),
+                            semanticColors.panelHighest.copy(alpha = 0.96f),
+                            semanticColors.panel.copy(alpha = 0.98f)
+                        )
+                    )
+                )
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.editor_selection),
+                    color = ClearCutAccents.Peach,
+                    style = MaterialTheme.typography.labelSmall
+                )
+                Text(
+                    text = stringResource(R.string.editor_selected_count, selectedCount),
+                    color = semanticColors.text,
+                    style = MaterialTheme.typography.titleSmall
+                )
+            }
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = ClearCutAccents.Red.copy(alpha = 0.14f),
+                border = BorderStroke(1.dp, ClearCutAccents.Red.copy(alpha = 0.2f))
+            ) {
+                Row(
+                    modifier = Modifier
+                        .clickable(onClick = onDeleteSelected)
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        Icons.Default.Delete,
+                        contentDescription = stringResource(R.string.editor_delete_selected),
+                        tint = ClearCutAccents.Red,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(R.string.editor_delete),
+                        color = ClearCutAccents.Red,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                }
+            }
+            if (hasCopiedEffects) {
+                Spacer(Modifier.width(6.dp))
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = ClearCutAccents.Mauve.copy(alpha = 0.14f),
+                    border = BorderStroke(1.dp, ClearCutAccents.Mauve.copy(alpha = 0.2f))
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .clickable(onClick = onPasteEffects)
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            Icons.Default.ContentPaste,
+                            contentDescription = stringResource(R.string.tool_paste_effects),
+                            tint = ClearCutAccents.Mauve,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = stringResource(R.string.editor_paste_fx),
+                            color = ClearCutAccents.Mauve,
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.width(8.dp))
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = semanticColors.surfaceLow.copy(alpha = 0.7f),
+                border = BorderStroke(1.dp, semanticColors.cardStroke)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .clickable(onClick = onCancel)
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.editor_cancel),
+                        color = semanticColors.subtext,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun formatPinnacleTimecode(positionMs: Long, frameRate: Float): String {
+    val safeMs = positionMs.coerceAtLeast(0L)
+    val totalSec = safeMs / 1000L
+    val mins = (totalSec / 60L) % 60L
+    val secs = totalSec % 60L
+    val fps = if (frameRate > 1f) frameRate else 30f
+    val frames = (((safeMs % 1000L) / 1000f) * fps).toInt().coerceIn(0, fps.toInt().coerceAtLeast(1) - 1)
+    return String.format(Locale.US, "00:%02d:%02d.%02d", mins, secs, frames)
+}
+
+@Composable
 private fun EditorTopBar(
     projectName: String,
     onRename: (String) -> Unit,
@@ -1345,6 +2153,7 @@ private fun EditorTopBar(
     onOpenHistory: () -> Unit,
     onOpenSnapshots: () -> Unit,
     onApplyCutList: (String) -> Unit = {},
+    pinnacleStyle: Boolean = false,
 ) {
     val semanticColors = LocalClearCutColors.current
     var showOverflow by remember { mutableStateOf(false) }
@@ -1448,8 +2257,6 @@ private fun EditorTopBar(
                         unfocusedTextColor = semanticColors.text,
                         cursorColor = ClearCutAccents.Mauve,
                         focusedBorderColor = ClearCutAccents.Mauve,
-                        // Normalized to match the editor's other input borders so the rename
-                        // dialog feels like part of the same surface system rather than a fork.
                         unfocusedBorderColor = semanticColors.cardStroke,
                         focusedLabelColor = ClearCutAccents.Mauve,
                         unfocusedLabelColor = semanticColors.subtext,
@@ -1553,17 +2360,19 @@ private fun EditorTopBar(
             LayoutMode.DESKTOP -> maxWidth < 600.dp
             LayoutMode.PHONE -> maxWidth < 430.dp
         }
-        val toolbarTouchTarget = if (layoutMode == LayoutMode.DESKTOP) 68.dp else {
+        val toolbarTouchTarget = if (pinnacleStyle) 36.dp else if (layoutMode == LayoutMode.DESKTOP) 68.dp else {
             TouchTarget.minimum
         }
-        val toolbarHeight = if (layoutMode == LayoutMode.DESKTOP) 68.dp else if (isCompactBar) {
-            64.dp
-        } else {
-            68.dp
+        val toolbarHeight = when {
+            pinnacleStyle -> 40.dp
+            layoutMode == LayoutMode.DESKTOP -> 68.dp
+            isCompactBar -> 64.dp
+            else -> 68.dp
         }
+        val barBackground = if (pinnacleStyle) PinnacleStudioColors.BackgroundDeep else semanticColors.background
 
         Surface(
-            color = semanticColors.background,
+            color = barBackground,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(toolbarHeight)
@@ -1571,12 +2380,12 @@ private fun EditorTopBar(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(semanticColors.background)
+                .background(barBackground)
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = if (isCompactBar) 8.dp else 10.dp),
+                    .padding(horizontal = if (pinnacleStyle || isCompactBar) 8.dp else 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Surface(
@@ -1586,19 +2395,26 @@ private fun EditorTopBar(
                     IconButton(
                         onClick = onBack,
                         modifier = Modifier
-                            .size(if (layoutMode == LayoutMode.DESKTOP) 68.dp else if (isCompactBar) 60.dp else 68.dp)
+                            .size(
+                                when {
+                                    pinnacleStyle -> 36.dp
+                                    layoutMode == LayoutMode.DESKTOP -> 68.dp
+                                    isCompactBar -> 60.dp
+                                    else -> 68.dp
+                                }
+                            )
                             .testTag(ClearCutTestTags.EDITOR_BACK)
                     ) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.back),
-                            tint = semanticColors.text,
-                            modifier = Modifier.size(if (isCompactBar) 18.dp else 20.dp)
+                            tint = if (pinnacleStyle) PinnacleStudioColors.TextPrimary else semanticColors.text,
+                            modifier = Modifier.size(if (pinnacleStyle || isCompactBar) 18.dp else 20.dp)
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.width(if (isCompactBar) 8.dp else 10.dp))
+                Spacer(modifier = Modifier.width(if (pinnacleStyle || isCompactBar) 8.dp else 10.dp))
 
                 val modeLabel = if (editorMode == EditorMode.PRO) {
                     stringResource(R.string.settings_mode_pro)
@@ -1619,8 +2435,8 @@ private fun EditorTopBar(
                 val saveAccent = when {
                     editConfidenceStatus.saveIndicator == SaveIndicatorState.ERROR -> ClearCutAccents.Red
                     editConfidenceStatus.saveIndicator == SaveIndicatorState.SAVING -> ClearCutAccents.Sapphire
-                    editConfidenceStatus.isDirty -> ClearCutAccents.Peach
-                    else -> ClearCutAccents.Green
+                    editConfidenceStatus.isDirty -> if (pinnacleStyle) PinnacleStudioColors.AccentOrange else ClearCutAccents.Peach
+                    else -> if (pinnacleStyle) PinnacleStudioColors.WaveformGreen else ClearCutAccents.Green
                 }
                 Column(
                     modifier = Modifier
@@ -1639,8 +2455,12 @@ private fun EditorTopBar(
                 ) {
                     Text(
                         text = projectName,
-                        color = semanticColors.text,
-                        style = MaterialTheme.typography.titleMedium.copy(lineHeight = 18.sp),
+                        color = if (pinnacleStyle) PinnacleStudioColors.TextPrimary else semanticColors.text,
+                        style = if (pinnacleStyle) {
+                            MaterialTheme.typography.titleSmall.copy(lineHeight = 16.sp)
+                        } else {
+                            MaterialTheme.typography.titleMedium.copy(lineHeight = 18.sp)
+                        },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -1656,7 +2476,7 @@ private fun EditorTopBar(
                             },
                             contentDescription = null,
                             tint = saveAccent,
-                            modifier = Modifier.size(12.dp),
+                            modifier = Modifier.size(11.dp),
                         )
                         Text(
                             text = "$saveLabel  •  $modeLabel",
@@ -1722,8 +2542,8 @@ private fun EditorTopBar(
                             Icon(
                                 Icons.Default.MoreVert,
                                 contentDescription = stringResource(R.string.editor_more),
-                                tint = semanticColors.text,
-                                modifier = Modifier.size(if (isCompactBar) 18.dp else 20.dp)
+                                tint = if (pinnacleStyle) PinnacleStudioColors.TextPrimary else semanticColors.text,
+                                modifier = Modifier.size(if (pinnacleStyle || isCompactBar) 18.dp else 20.dp)
                             )
                         }
                     }
@@ -1956,13 +2776,13 @@ private fun EditorTopBar(
                 if (!isCompactBar) {
                     IconButton(
                         onClick = onSearch,
-                        modifier = Modifier.size(TouchTarget.minimum)
+                        modifier = Modifier.size(if (pinnacleStyle) 34.dp else TouchTarget.minimum)
                     ) {
                         Icon(
                             Icons.Default.Search,
                             contentDescription = stringResource(R.string.tool_search),
-                            modifier = Modifier.size(19.dp),
-                            tint = semanticColors.subtextStrong
+                            modifier = Modifier.size(18.dp),
+                            tint = if (pinnacleStyle) PinnacleStudioColors.TextSecondary else semanticColors.subtextStrong
                         )
                     }
 
@@ -1972,19 +2792,26 @@ private fun EditorTopBar(
                 Button(
                     onClick = onExport,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = ClearCutAccents.Sky,
-                        contentColor = semanticColors.background
+                        containerColor = if (pinnacleStyle) PinnacleStudioColors.AccentOrange else ClearCutAccents.Sky,
+                        contentColor = if (pinnacleStyle) Color.White else semanticColors.background
                     ),
-                    shape = RoundedCornerShape(Radius.md),
-                    contentPadding = PaddingValues(horizontal = if (isCompactBar) 12.dp else 14.dp, vertical = 0.dp),
+                    shape = RoundedCornerShape(if (pinnacleStyle) 4.dp else Radius.md),
+                    contentPadding = PaddingValues(horizontal = if (pinnacleStyle || isCompactBar) 12.dp else 14.dp, vertical = 0.dp),
                     modifier = Modifier
-                        .height(if (layoutMode == LayoutMode.DESKTOP) 68.dp else if (isCompactBar) 60.dp else TouchTarget.minimum)
+                        .height(
+                            when {
+                                pinnacleStyle -> 32.dp
+                                layoutMode == LayoutMode.DESKTOP -> 68.dp
+                                isCompactBar -> 60.dp
+                                else -> TouchTarget.minimum
+                            }
+                        )
                         .testTag(ClearCutTestTags.EDITOR_EXPORT)
                 ) {
                     Icon(
                         Icons.Default.Upload,
                         contentDescription = null,
-                        modifier = Modifier.size(if (isCompactBar) 16.dp else 17.dp)
+                        modifier = Modifier.size(if (pinnacleStyle || isCompactBar) 15.dp else 17.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(stringResource(R.string.editor_export), style = MaterialTheme.typography.labelLarge)
