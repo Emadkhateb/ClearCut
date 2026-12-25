@@ -22,7 +22,10 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleQaDebug --dependency-verification=off
+        run: |
+          TASK=$(./gradlew tasks --all --dependency-verification=off | grep -oE 'assemble[A-Za-z]*Debug' | head -n 1)
+          echo "Running task: $TASK"
+          ./gradlew $TASK --dependency-verification=off
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
