@@ -1,6 +1,8 @@
 package com.novacut.editor.ui.editor
 
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -32,3 +34,35 @@ internal fun Modifier.editorTimelineModifier(
     min = timelineMinHeight,
     max = timelineMaxHeight,
 )
+
+/**
+ * Pinnacle Studio Landscape Layout Modifiers:
+ * - Top Workspace: 50% of available height (40% Media & Tools Left / 60% Preview Right)
+ * - Bottom Workspace: 50% of available height (Timeline Toolbar + Multi-Track Timeline)
+ */
+internal fun ColumnScope.editorPinnacleTopWorkspaceModifier(): Modifier =
+    Modifier
+        .fillMaxWidth()
+        .weight(0.50f)
+
+internal fun RowScope.editorPinnacleMediaPanelModifier(): Modifier =
+    Modifier
+        .weight(0.40f)
+        .fillMaxHeight()
+
+internal fun RowScope.editorPinnaclePreviewPanelModifier(): Modifier =
+    Modifier
+        .weight(0.60f)
+        .fillMaxHeight()
+
+internal fun ColumnScope.editorPinnacleBottomTimelineModifier(): Modifier =
+    Modifier
+        .fillMaxWidth()
+        .weight(0.50f)
+
+internal fun ColumnScope.editorPinnacleTimelineCanvasModifier(
+    timelineMinHeight: Dp,
+): Modifier = Modifier
+    .fillMaxWidth()
+    .weight(1f)
+    .heightIn(min = timelineMinHeight)
