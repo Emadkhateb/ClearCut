@@ -1021,7 +1021,7 @@ fun EditorScreen(
                         val frameStepMs = state.project.timelineTimebase.timeMsAt(1L).coerceAtLeast(33L)
                         PinnaclePreviewTransportBar(
                             playheadMs = playheadMs,
-                            frameRate = state.project.frameRate,
+                            frameRate = state.project.frameRate.toFloat(),
                             isPlaying = state.isPlaying,
                             isFullscreen = isImmersivePreview,
                             onTogglePlayback = viewModel::togglePlayback,
