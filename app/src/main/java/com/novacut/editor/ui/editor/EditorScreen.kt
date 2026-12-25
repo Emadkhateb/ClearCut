@@ -857,7 +857,7 @@ fun EditorScreen(
                                 )
                             }
                             Text(
-                                text = "TC ${formatPinnacleTimecode(playheadMs, state.project.frameRate)}",
+                                text = "TC ${formatPinnacleTimecode(playheadMs, state.project.frameRate.toFloat())}",
                                 color = PinnacleStudioColors.TextPrimary,
                                 fontSize = 10.sp,
                                 fontFamily = FontFamily.Monospace
