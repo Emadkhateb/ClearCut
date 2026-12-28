@@ -10,9 +10,9 @@
     <string name="save_api_key">Save API Key</string>
     <string name="transcribing">Transcribing...</string>
     <string name="generating_captions">Generating captions...</string>
-    <string name="new_project">New Project</string>
-    <string name="text">Text</string>
-    <string name="audio">Audio</string>
+    <string name="new_project">مشروع جديد</string>
+    <string name="text">نص</string>
+    <string name="audio">صوت</string>
     <string name="templates">Templates</string>
     <!-- Cut list / marker import -->
     <string name="cut_list_import_empty">Nothing to import. Paste time ranges or markers first.</string>
@@ -27,24 +27,24 @@
 
     <!-- Common -->
     <string name="close">Close</string>
-    <string name="cancel">Cancel</string>
-    <string name="done">Done</string>
+    <string name="cancel">إلغاء</string>
+    <string name="done">تم</string>
     <string name="retry">Retry</string>
     <string name="projects_load_failed_title">Could not load your projects</string>
     <string name="projects_load_failed_body">The project database did not respond. Your projects are still on this device.</string>
     <string name="share">Share</string>
     <string name="get">Get</string>
     <string name="remove">Remove</string>
-    <string name="download">Download</string>
+    <string name="download">تحميل</string>
     <string name="manage">Manage</string>
     <string name="back">Back</string>
     <string name="complete">Complete</string>
     <string name="cancelled">Cancelled</string>
     <string name="error">Error</string>
-    <string name="storyboard_save">Save</string>
+    <string name="storyboard_save">حفظ</string>
 
     <!-- ExportSheet -->
-    <string name="export_title">Export</string>
+    <string name="export_title">تصدير</string>
     <string name="export_subtitle">Choose a delivery master, social render, audio mix, or clean still with confidence.</string>
     <string name="export_exporting">Exporting\u2026</string>
     <string name="export_cancel">Cancel Export</string>
@@ -624,7 +624,7 @@
     <string name="ai_tool_locked_hint">Select a clip to unlock this workflow.</string>
     <string name="ai_tool_cut_assistant">Cut Assistant</string>
     <string name="ai_tool_cut_assistant_desc">Review silences and filler cuts</string>
-    <string name="ai_tool_auto_captions">Auto Captions</string>
+    <string name="ai_tool_auto_captions">ترجمة تلقائية</string>
     <string name="ai_tool_auto_captions_desc">Generate subtitles from speech</string>
     <string name="ai_tool_remove_bg">Remove BG</string>
     <string name="ai_tool_remove_bg_desc">Remove video background</string>
@@ -724,33 +724,33 @@
     <string name="audio_norm_lufs_format">%1$d LUFS</string>
 
     <!-- SettingsScreen -->
-    <string name="settings_title">Settings</string>
+    <string name="settings_title">الإعدادات</string>
     <string name="settings_subtitle">Make ClearCut work your way.</string>
     <string name="settings_export_defaults">Export Defaults</string>
     <string name="settings_export_defaults_description">Choose the defaults ClearCut reaches for when you start a new export.</string>
-    <string name="settings_default_resolution">Default Resolution</string>
+    <string name="settings_default_resolution">الدقة الافتراضية</string>
     <string name="settings_default_resolution_description">Used for fresh renders until you override it.</string>
-    <string name="settings_default_frame_rate">Default Frame Rate</string>
+    <string name="settings_default_frame_rate">معدل الإطارات الافتراضي</string>
     <string name="settings_default_frame_rate_description">Timeline frame rate for new projects. Exports start at the same rate.</string>
-    <string name="settings_default_aspect_ratio">Default Aspect Ratio</string>
+    <string name="settings_default_aspect_ratio">نسبة الأبعاد الافتراضية</string>
     <string name="settings_default_aspect_ratio_description">Applied when you start a new project or template.</string>
-    <string name="settings_default_codec">Default Codec</string>
+    <string name="settings_default_codec">ترميز الفيديو الافتراضي</string>
     <string name="settings_default_codec_description">Pick the delivery format ClearCut suggests first.</string>
-    <string name="settings_project_color_policy">Project Color</string>
+    <string name="settings_project_color_policy">ألوان المشروع</string>
     <string name="settings_project_color_policy_description">Each project keeps its own color setting, chosen with Keep HDR in the export sheet. New projects start in SDR.</string>
     <string name="settings_export_notifications">Export Notifications</string>
     <string name="settings_export_notifications_description">Check whether Android can show long-running export progress, completion, error, thermal, and cancel notifications.</string>
-    <string name="settings_export_notifications_row">Notification delivery</string>
+    <string name="settings_export_notifications_row">حالة الإشعارات</string>
     <string name="settings_export_notifications_enabled">Enabled</string>
     <string name="settings_export_notifications_off">Off</string>
-    <string name="settings_export_notifications_not_required">Not required</string>
+    <string name="settings_export_notifications_not_required">غير مطلوب</string>
     <string name="settings_export_notifications_enabled_description">Android can show export notifications while in-app progress remains available.</string>
     <string name="settings_export_notifications_off_description">Exports still run, but keep ClearCut open for progress and cancel controls until notifications are enabled.</string>
     <string name="settings_export_notifications_not_required_description">This Android version does not require a runtime notification grant for export notifications.</string>
     <string name="settings_export_notifications_open">Open notification settings</string>
     <string name="settings_timeline">Timeline</string>
     <string name="settings_timeline_description">Keep navigation, snapping, and playback feeling crisp.</string>
-    <string name="settings_auto_save">Auto-save</string>
+    <string name="settings_auto_save">حفظ تلقائي</string>
     <string name="settings_auto_save_description">Keep a fresh recovery copy while you edit.</string>
     <string name="settings_auto_save_interval">Auto-save interval</string>
     <string name="settings_proxy_resolution">Proxy Resolution</string>
@@ -779,7 +779,7 @@
     <string name="settings_remove_segmentation_model_message">This frees %1$s. Background tools can download segmentation again when you need AI matte quality, and existing edits stay intact.</string>
     <string name="settings_model_description_with_size">%1$s. %2$s</string>
     <string name="settings_model_installed">Installed</string>
-    <string name="settings_model_not_installed">Not installed</string>
+    <string name="settings_model_not_installed">غير مثبّت</string>
     <string name="settings_model_downloading">Downloading</string>
     <string name="settings_model_error">Needs attention</string>
     <string name="settings_model_offline_description">Connect to the internet to download this model.</string>
@@ -828,7 +828,7 @@
     <string name="settings_update_available_label">Update available: %1$s</string>
     <string name="settings_update_available_description">Opens the GitHub releases page so you can download the new version.</string>
     <string name="settings_update_view_action">View</string>
-    <string name="settings_update_download_action">Download</string>
+    <string name="settings_update_download_action">تحميل</string>
     <string name="settings_update_asset_description">Built for this device (%1$s): %2$s, %3$s.</string>
     <string name="settings_update_universal_description">There\'s no build for this device\'s ABI (%1$s), so take the universal one: %2$s, %3$s.</string>
     <string name="settings_build_abi">Installed build</string>
@@ -892,7 +892,7 @@
 
     <!-- TextEditorSheet -->
     <string name="text_editor_title">Text Overlay</string>
-    <string name="text_editor_save">Save</string>
+    <string name="text_editor_save">حفظ</string>
     <string name="text_editor_font">Font</string>
     <string name="text_editor_color">Color</string>
     <string name="text_editor_position">Position</string>
@@ -934,8 +934,8 @@
     <string name="panel_text_editor_rotation">Rotation</string>
 
     <!-- AudioPanel -->
-    <string name="audio_title">Audio</string>
-    <string name="audio_volume">Volume</string>
+    <string name="audio_title">صوت</string>
+    <string name="audio_volume">مستوى الصوت</string>
     <string name="audio_record_voiceover">Record Voiceover</string>
     <string name="audio_voiceover">Voiceover</string>
     <string name="audio_channels_title">Source channels</string>
@@ -957,7 +957,7 @@
     <string name="voiceover_mic_allow">Allow microphone</string>
     <string name="voiceover_mic_blocked">Microphone access is off for ClearCut. Turn it on in Settings, and recording starts when you come back.</string>
     <string name="voiceover_mic_open_settings">Open settings</string>
-    <string name="audio_cancel">Cancel</string>
+    <string name="audio_cancel">إلغاء</string>
     <string name="panel_audio_subtitle">Balance the clip mix, fades, and voiceover without leaving the edit.</string>
     <string name="panel_voiceover_subtitle">Record narration directly over the cut.</string>
     <string name="audio_waveform_label">Waveform</string>
@@ -1016,7 +1016,7 @@
     <string name="color_grading_curve_response_description">Add points directly on the graph to remap tonal response for each channel.</string>
 
     <!-- SpeedCurveEditor -->
-    <string name="speed_title">Speed</string>
+    <string name="speed_title">السرعة</string>
     <string name="speed_presets">Presets</string>
     <string name="speed_reverse_playback">Reverse Playback</string>
     <string name="speed_summary_title">Speed overview</string>
@@ -1103,7 +1103,7 @@
     <string name="mask_chip_tracked">Tracked</string>
 
     <!-- StickerPickerPanel -->
-    <string name="sticker_title">Stickers</string>
+    <string name="sticker_title">ملصقات</string>
     <string name="sticker_close_picker">Close sticker picker</string>
     <string name="sticker_import_from_gallery">Import from Gallery</string>
     <string name="sticker_add_own_images">Add your own images as stickers</string>
@@ -1137,7 +1137,7 @@
     <string name="batch_export_add_cd">Add</string>
     <string name="batch_export_close_cd">Close</string>
     <string name="batch_export_remove_cd">Remove</string>
-    <string name="batch_export_done_cd">Done</string>
+    <string name="batch_export_done_cd">تم</string>
     <string name="batch_export_failed_cd">Failed</string>
     <string name="batch_export_cancelled_cd">Cancelled</string>
     <string name="batch_export_interrupted_cd">Interrupted</string>
@@ -1224,7 +1224,7 @@
     <string name="media_picker_subtitle">Bring in footage, photos, audio, or a clip returned from your camera app.</string>
     <string name="media_picker_video">Video</string>
     <string name="media_picker_image">Image</string>
-    <string name="media_picker_audio">Audio</string>
+    <string name="media_picker_audio">صوت</string>
     <string name="media_picker_library_title">Import from Library</string>
     <string name="media_picker_library_description">Import the exact source type you need and keep picked media stable for editing.</string>
     <string name="media_picker_video_description">Add timeline-ready clips from your gallery or file browser.</string>
@@ -1263,7 +1263,7 @@
     <string name="media_sequence_review_name">Name</string>
     <string name="media_sequence_review_manual">Manual</string>
     <string name="media_sequence_review_add">Add sequence</string>
-    <string name="media_sequence_review_cancel">Cancel</string>
+    <string name="media_sequence_review_cancel">إلغاء</string>
     <string name="media_sequence_review_close_cd">Close sequence review</string>
     <string name="media_sequence_review_drag_cd">Drag to reorder</string>
     <string name="media_sequence_review_move_up_cd">Move %1$s up</string>
@@ -1274,7 +1274,7 @@
     <!-- ProjectListScreen -->
     <string name="projects_app_title">ClearCut</string>
     <string name="projects_count">%1$d project%2$s</string>
-    <string name="projects_settings">Settings</string>
+    <string name="projects_settings">الإعدادات</string>
     <string name="projects_headline">Create sharper edits with less friction.</string>
     <string name="projects_subtitle">Start from a structured template, resume a recent cut, or bring in a saved setup.</string>
     <string name="projects_search_placeholder">Search projects\u2026</string>
@@ -1329,10 +1329,10 @@
     <string name="projects_rename_hint">Project name</string>
     <string name="projects_rename_helper">Use a short, recognizable name.</string>
     <string name="projects_rename_required">Project name is required.</string>
-    <string name="projects_delete">Delete</string>
+    <string name="projects_delete">حذف</string>
     <string name="projects_delete_title">Delete Project</string>
     <string name="projects_delete_message">Move \"%1$s\" to trash? You can restore it from Trash for 30 days.</string>
-    <string name="projects_delete_cd">Delete</string>
+    <string name="projects_delete_cd">حذف</string>
     <string name="projects_thumbnail_cd">Project thumbnail</string>
     <string name="projects_more_cd">More</string>
     <string name="projects_card_cd">Open %1$s, %2$s duration, updated %3$s</string>
@@ -1389,7 +1389,7 @@
     <string name="project_template_delete_failed">Template could not be deleted</string>
 
     <!-- ProjectTemplateSheet -->
-    <string name="template_new_project">New Project</string>
+    <string name="template_new_project">مشروع جديد</string>
     <string name="template_choose">Choose a template to get started</string>
     <string name="template_headline">Start from a polished canvas.</string>
     <string name="template_subtitle">Use a built-in workflow, reopen one of your saved templates, or import a setup from storage.</string>
@@ -1431,7 +1431,7 @@
     <string name="template_tracks_format">%1$d tracks</string>
     <string name="template_tracks_texts_format">%1$d tracks, %2$d texts</string>
     <string name="template_slots_format">%1$d slots</string>
-    <string name="template_delete">Delete</string>
+    <string name="template_delete">حذف</string>
     <string name="template_delete_confirm_title">Delete saved template?</string>
     <string name="template_delete_confirm_body">Delete \"%1$s\" from your saved templates? Projects already created from it stay unchanged, but this template cannot be restored.</string>
     <string name="template_delete_confirm_action">Delete template</string>
@@ -1447,9 +1447,9 @@
     <string name="editor_add_media_hint">Tap the + button or use the menu to add media</string>
     <string name="editor_selection">Selection</string>
     <string name="editor_selected_count">%1$d selected</string>
-    <string name="editor_delete">Delete</string>
+    <string name="editor_delete">حذف</string>
     <string name="editor_delete_selected">Delete selected</string>
-    <string name="editor_cancel">Cancel</string>
+    <string name="editor_cancel">إلغاء</string>
     <string name="editor_timeline">Timeline</string>
     <string name="editor_toggle_timeline">Toggle timeline</string>
     <string name="editor_share_video">Share video</string>
@@ -1470,7 +1470,7 @@
     <string name="editor_use_file_picker_import">Use file picker to import .ncfx</string>
     <string name="editor_save_as_template">Save as Template</string>
     <string name="editor_template_name">Template Name</string>
-    <string name="editor_save">Save</string>
+    <string name="editor_save">حفظ</string>
     <string name="editor_rename_project">Rename Project</string>
     <string name="editor_home">Home</string>
     <string name="editor_undo">Undo</string>
@@ -1490,7 +1490,7 @@
     <string name="editor_overlay_track_cd">Overlay track</string>
     <string name="editor_text_track">Text Track</string>
     <string name="editor_text_track_cd">Text track</string>
-    <string name="editor_export">Export</string>
+    <string name="editor_export">تصدير</string>
     <string name="editor_timeline_status_empty">No media yet</string>
     <string name="editor_timeline_status_format">%1$d clips · %2$s</string>
     <string name="editor_timeline_status_cd">Timeline status: %1$s</string>
@@ -1498,12 +1498,12 @@
 
     <!-- ToolPanel: Tab labels -->
     <string name="tool_tab_edit">Edit</string>
-    <string name="tool_tab_audio">Audio</string>
-    <string name="tool_tab_text">Text</string>
-    <string name="tool_tab_effects">Effects</string>
+    <string name="tool_tab_audio">صوت</string>
+    <string name="tool_tab_text">نص</string>
+    <string name="tool_tab_effects">مؤثرات</string>
     <string name="tool_tab_aspect">Aspect</string>
     <string name="tool_tab_tools">Tools</string>
-    <string name="tool_tab_speed">Speed</string>
+    <string name="tool_tab_speed">السرعة</string>
     <string name="tool_tab_motion">Motion</string>
     <string name="tool_tab_fx">FX</string>
     <string name="tool_tab_trans">Trans</string>
@@ -1520,12 +1520,12 @@
     <string name="tool_text_templates">Templates</string>
     <string name="tool_captions">Captions</string>
     <string name="tool_caption_styles">Caption\nStyles</string>
-    <string name="tool_stickers">Stickers</string>
+    <string name="tool_stickers">ملصقات</string>
     <string name="tool_text_to_speech">Text to Speech</string>
 
     <!-- ToolPanel: Clip edit sub-menu -->
-    <string name="tool_split">Split</string>
-    <string name="tool_trim">Trim</string>
+    <string name="tool_split">تقسيم</string>
+    <string name="tool_trim">قص</string>
     <string name="tool_merge_next">Merge\nNext</string>
     <string name="tool_duplicate">Duplicate</string>
     <string name="tool_freeze_frame">Freeze\nFrame</string>
@@ -1549,7 +1549,7 @@
 
     <!-- ToolPanel: Clip color sub-menu -->
     <string name="tool_color_grade">Color\nGrade</string>
-    <string name="tool_submenu_effects">Effects</string>
+    <string name="tool_submenu_effects">مؤثرات</string>
     <string name="tool_normalize_audio">Normalize\nAudio</string>
 
     <!-- ToolPanel: Clip AI sub-menu -->
@@ -1600,20 +1600,20 @@
     <string name="tool_marker_list">Marker\nList</string>
     <string name="tool_project_inspector">Project\nInfo</string>
     <string name="tool_add_media">Add Media</string>
-    <string name="tool_export">Export</string>
+    <string name="tool_export">تصدير</string>
     <string name="tool_undo">Undo</string>
     <string name="tool_redo">Redo</string>
     <string name="tool_search">Search tools</string>
     <string name="editor_paste_fx">Paste FX</string>
 
     <!-- ToolPanel -->
-    <string name="tool_effects">Effects</string>
+    <string name="tool_effects">مؤثرات</string>
     <string name="tool_close">Close</string>
     <string name="tool_applied">Applied</string>
     <string name="tool_disable">Disable</string>
     <string name="tool_enable">Enable</string>
     <string name="tool_remove">Remove</string>
-    <string name="tool_speed">Speed</string>
+    <string name="tool_speed">السرعة</string>
     <string name="tool_custom_speed">Custom Speed</string>
     <string name="tool_reverse">Reverse</string>
     <string name="tool_transform">Transform</string>
@@ -1628,14 +1628,14 @@
     <string name="tool_rotation">Rotation</string>
     <string name="tool_opacity">Opacity</string>
     <string name="tool_crop_aspect_ratio">Crop / Aspect Ratio</string>
-    <string name="tool_transitions">Transitions</string>
+    <string name="tool_transitions">انتقالات</string>
     <string name="tool_duration">Duration</string>
     <string name="tool_text_overlays">Text Overlays</string>
     <string name="tool_text_overlay_cd">Text overlay</string>
     <string name="tool_text_overlays_description">Tap an overlay to refine its copy or timing.</string>
     <string name="tool_text_overlays_count">%1$d items</string>
     <string name="tool_edit">Edit</string>
-    <string name="tool_delete">Delete</string>
+    <string name="tool_delete">حذف</string>
     <string name="panel_effects_subtitle">Layer tasteful looks, filters, and stylized treatments.</string>
     <string name="panel_effects_categories">Categories</string>
     <string name="panel_effects_available_count">%1$d looks</string>
@@ -1732,7 +1732,7 @@
     <string name="tts_add_to_timeline">Add to Timeline</string>
     <string name="tts_enter_text">Enter text to speak\u2026</string>
     <string name="tts_voice">Voice</string>
-    <string name="tts_speed">Speed</string>
+    <string name="tts_speed">السرعة</string>
     <string name="tts_pitch">Pitch</string>
     <string name="tts_generate">Generate Speech</string>
     <string name="tts_generating">Generating\u2026</string>
@@ -1841,7 +1841,7 @@
     <string name="snapshot_name_hint">Snapshot name\u2026</string>
     <string name="snapshot_tracks_clips">%1$d tracks, %2$d clips</string>
     <string name="snapshot_restore">Restore</string>
-    <string name="snapshot_delete">Delete</string>
+    <string name="snapshot_delete">حذف</string>
     <string name="snapshot_restore_cd">Restore snapshot</string>
     <string name="snapshot_delete_cd">Delete snapshot</string>
     <string name="snapshot_create_cta">Save restore point</string>
@@ -2158,7 +2158,7 @@
     <string name="media_bin_tags_supporting">Separate tags with commas.</string>
     <string name="media_bin_edit_cd">Edit local media notes and tags</string>
     <string name="media_bin_edit">Edit notes and tags</string>
-    <string name="media_bin_save">Save</string>
+    <string name="media_bin_save">حفظ</string>
     <string name="media_manager_empty_title">No linked media yet</string>
     <string name="media_manager_empty_body">Imported clips, photos, and audio will appear here as soon as something lands on the timeline.</string>
     <string name="media_manager_cleanup_title">Timeline cleanup</string>
@@ -2190,7 +2190,7 @@
     <string name="media_diagnostics_color">Color %1$s</string>
     <string name="media_diagnostics_color_unknown">Unknown confidence</string>
     <string name="media_diagnostics_video_track">Video</string>
-    <string name="media_diagnostics_audio_track">Audio</string>
+    <string name="media_diagnostics_audio_track">صوت</string>
     <string name="media_diagnostics_track">%1$s · %2$s · language %3$s</string>
     <string name="media_diagnostics_language_unknown">unknown language</string>
     <string name="media_diagnostics_unknown">unknown</string>
@@ -2240,7 +2240,7 @@
     <string name="smart_reframe_scope_clip">Selected clip</string>
     <string name="smart_reframe_scope_timeline">Whole timeline</string>
     <string name="smart_reframe_progress">Clip %1$d of %2$d</string>
-    <string name="smart_reframe_cancel">Cancel</string>
+    <string name="smart_reframe_cancel">إلغاء</string>
 
     <!-- AutoSaveIndicator -->
     <string name="autosave_saving">Saving\u2026</string>
@@ -2262,7 +2262,7 @@
     <string name="keyboard_shortcuts">Keyboard Shortcuts</string>
 
     <!-- App Shortcuts (launcher long-press menu) -->
-    <string name="shortcut_new_project_short">New Project</string>
+    <string name="shortcut_new_project_short">مشروع جديد</string>
     <string name="shortcut_new_project_long">Start a fresh edit</string>
     <string name="shortcut_recent_short">Recent</string>
     <string name="shortcut_recent_long">Open the projects gallery</string>
@@ -2300,10 +2300,10 @@
     <string name="mixer_reference_output">Reference output</string>
     <string name="mixer_adjust_processor_description">Adjust the selected processor in real time while the preview keeps playing above.</string>
     <string name="mixer_track_type_video">Video</string>
-    <string name="mixer_track_type_audio">Audio</string>
-    <string name="mixer_track_type_overlay">Overlay</string>
-    <string name="mixer_track_type_text">Text</string>
-    <string name="mixer_track_type_adjustment">Adjust</string>
+    <string name="mixer_track_type_audio">صوت</string>
+    <string name="mixer_track_type_overlay">طبقة إضافية</string>
+    <string name="mixer_track_type_text">نص</string>
+    <string name="mixer_track_type_adjustment">ضبط الألوان</string>
     <string name="mixer_effect_parametric_eq">Parametric EQ</string>
     <string name="mixer_effect_compressor">Compressor</string>
     <string name="mixer_effect_limiter">Limiter</string>
@@ -2412,7 +2412,7 @@
 
     <!-- DrawingOverlayPanel -->
     <string name="panel_drawing_title">Draw</string>
-    <string name="panel_drawing_done">Done</string>
+    <string name="panel_drawing_done">تم</string>
     <string name="panel_drawing_size">Size</string>
     <string name="drawing_color_red">Red</string>
     <string name="drawing_color_blue">Blue</string>
@@ -2459,8 +2459,8 @@
     <string name="panel_marker_no_matches">No markers match this view</string>
     <string name="panel_marker_default_name">Marker</string>
     <string name="panel_marker_rename">Rename</string>
-    <string name="panel_marker_save">Save</string>
-    <string name="panel_marker_delete">Delete</string>
+    <string name="panel_marker_save">حفظ</string>
+    <string name="panel_marker_delete">حذف</string>
 
     <!-- MultiCamPanel -->
     <string name="panel_multi_cam_title">Multi-Cam</string>
@@ -2493,12 +2493,12 @@
     <string name="panel_render_speedup">Speedup</string>
     <string name="panel_render_segments">Segments</string>
     <string name="panel_render_preview">Preview</string>
-    <string name="panel_render_export">Export</string>
+    <string name="panel_render_export">تصدير</string>
 
     <!-- SnapshotHistoryPanel -->
     <string name="panel_snapshot_save_title">Save Snapshot</string>
-    <string name="panel_snapshot_save_button">Save</string>
-    <string name="panel_snapshot_cancel">Cancel</string>
+    <string name="panel_snapshot_save_button">حفظ</string>
+    <string name="panel_snapshot_cancel">إلغاء</string>
     <string name="panel_snapshot_save_hint">Save your project state to roll back later</string>
     <string name="panel_snapshot_untitled">Untitled Snapshot</string>
     <string name="panel_snapshot_subtitle">Create restore points before experimenting, then roll the timeline back without losing your place.</string>
@@ -2517,7 +2517,7 @@
 
     <!-- TextEditorSheet -->
     <string name="panel_text_editor_close">Close</string>
-    <string name="panel_text_editor_text_label">Text</string>
+    <string name="panel_text_editor_text_label">نص</string>
     <string name="panel_text_editor_font_size">Font Size</string>
 
     <!-- VideoScopesOverlay -->
@@ -2706,7 +2706,7 @@
     <string name="cd_tts_preview">Preview speech</string>
 
     <!-- Settings — v3.13.0 string extraction -->
-    <string name="settings_editor">Editor</string>
+    <string name="settings_editor">المحرر</string>
     <string name="settings_editor_description">Choose how much control and guidance the editor surfaces by default.</string>
     <string name="settings_show_waveforms">Show Waveforms</string>
     <string name="settings_show_waveforms_desc">Display audio waveforms on timeline clips</string>
@@ -2736,9 +2736,9 @@
 
     <!-- ChapterMarkerPanel — v3.13.0 -->
     <string name="chapter_description">Chapters are embedded in MP4 exports for YouTube navigation</string>
-    <string name="cd_chapter_save">Save</string>
+    <string name="cd_chapter_save">حفظ</string>
     <string name="cd_chapter_edit">Edit</string>
-    <string name="cd_chapter_delete">Delete</string>
+    <string name="cd_chapter_delete">حذف</string>
 
     <!-- AutoEditPanel — v3.13.0 InfoCard labels -->
     <string name="auto_edit_info_clips">Clips</string>
@@ -2916,7 +2916,7 @@
     <string name="notif_export_title">Exporting Video</string>
     <string name="notif_export_progress">%1$d%% complete</string>
     <string name="notif_export_progress_with_thermal">%1$s - %2$s</string>
-    <string name="notif_export_cancel">Cancel</string>
+    <string name="notif_export_cancel">إلغاء</string>
     <string name="notif_export_failed_default">Export failed</string>
     <string name="export_media_processing_timeout_error">Export stopped because Android reached its media-processing background time limit. Start the export again when the device allows more processing time.</string>
     <string name="export_notification_permission_title">Keep export progress visible</string>
@@ -2968,7 +2968,7 @@
     <string name="cd_toggle_waveform">Toggle waveform</string>
     <string name="timeline_title">Timeline</string>
     <string name="timeline_mode_arrange">Arrange</string>
-    <string name="timeline_mode_trim">Trim</string>
+    <string name="timeline_mode_trim">قص</string>
     <string name="timeline_select_range">Select mute range</string>
     <string name="timeline_cancel_range_selection">Cancel range selection</string>
     <string name="timeline_mute_range">Mute selected range</string>
@@ -2999,10 +2999,10 @@
     <string name="timeline_toggle_lock">Toggle track lock</string>
     <string name="timeline_adjustment_track">Adjustment Track</string>
     <string name="timeline_video_track_short">Video</string>
-    <string name="timeline_audio_track_short">Audio</string>
-    <string name="timeline_overlay_track_short">Overlay</string>
-    <string name="timeline_text_track_short">Text</string>
-    <string name="timeline_adjustment_track_short">Adjust</string>
+    <string name="timeline_audio_track_short">صوت</string>
+    <string name="timeline_overlay_track_short">طبقة إضافية</string>
+    <string name="timeline_text_track_short">نص</string>
+    <string name="timeline_adjustment_track_short">ضبط الألوان</string>
     <string name="timeline_video_track_initial">V</string>
     <string name="timeline_audio_track_initial">A</string>
     <string name="timeline_overlay_track_initial">O</string>
@@ -3010,7 +3010,7 @@
     <string name="timeline_adjustment_track_initial">FX</string>
     <string name="timeline_video_clip">Video Clip</string>
     <string name="timeline_audio_clip">Audio Clip</string>
-    <string name="timeline_overlay_clip">Overlay</string>
+    <string name="timeline_overlay_clip">طبقة إضافية</string>
     <string name="timeline_text_clip">Text Layer</string>
     <string name="timeline_adjustment_clip">Adjustment Layer</string>
     <string name="timeline_track_more_options">Track options</string>
@@ -3027,7 +3027,7 @@
     <string name="timeline_track_offset_dialog_message">Shift every clip on this track without changing other tracks. Positive values move it later.</string>
     <string name="timeline_track_offset_ms_label">Offset in milliseconds</string>
     <string name="timeline_track_offset_apply">Apply</string>
-    <string name="timeline_track_offset_cancel">Cancel</string>
+    <string name="timeline_track_offset_cancel">إلغاء</string>
     <string name="timeline_track_offset_earlier">Nudge one frame earlier</string>
     <string name="timeline_track_offset_later">Nudge one frame later</string>
     <string name="timeline_track_offset_reset">Reset sync offset</string>
@@ -3036,7 +3036,7 @@
     <string name="timeline_clip_audio_sync_offset_dialog_message">Adjust this audio clip without moving its source edit. Positive values move the audio later. Values are snapped to the project frame grid.</string>
     <string name="timeline_clip_audio_sync_offset_ms_label">Offset in milliseconds</string>
     <string name="timeline_clip_audio_sync_offset_apply">Apply</string>
-    <string name="timeline_clip_audio_sync_offset_cancel">Cancel</string>
+    <string name="timeline_clip_audio_sync_offset_cancel">إلغاء</string>
     <string name="timeline_clip_audio_sync_offset_earlier">Move audio one frame earlier</string>
     <string name="timeline_clip_audio_sync_offset_later">Move audio one frame later</string>
     <string name="timeline_clip_audio_sync_offset_reset">Reset clip audio sync offset</string>
@@ -3130,12 +3130,12 @@
     <string name="radial_action_record">Record</string>
     <string name="radial_action_snapshot">Snapshot</string>
     <string name="radial_action_open">Open</string>
-    <string name="radial_action_split">Split</string>
+    <string name="radial_action_split">تقسيم</string>
     <string name="radial_action_duplicate">Duplicate</string>
-    <string name="radial_action_effects">Effects</string>
-    <string name="radial_action_speed">Speed</string>
+    <string name="radial_action_effects">مؤثرات</string>
+    <string name="radial_action_speed">السرعة</string>
     <string name="radial_action_transform">Transform</string>
-    <string name="radial_action_delete">Delete</string>
+    <string name="radial_action_delete">حذف</string>
     <string name="cd_zoom_out">Zoom Out</string>
     <string name="cd_fit_timeline">Fit</string>
     <string name="cd_zoom_in">Zoom In</string>
@@ -3168,7 +3168,7 @@
     <!-- CloudBackupPanel -->
     <string name="cd_backup">Backup</string>
     <string name="cd_upload">Upload</string>
-    <string name="cd_download">Download</string>
+    <string name="cd_download">تحميل</string>
 
     <!-- EditorScreen -->
     <string name="cd_close">Close</string>
@@ -3183,7 +3183,7 @@
     <!-- MarkerListPanel -->
     <string name="cd_search">Search</string>
     <string name="cd_marker_check">Marker checked</string>
-    <string name="cd_delete">Delete</string>
+    <string name="cd_delete">حذف</string>
 
     <!-- MediaManagerPanel -->
     <string name="cd_cleaning_services">Clean empty tracks</string>
@@ -3392,7 +3392,7 @@
     <string name="inspector_audio_tracks">Audio tracks</string>
     <string name="inspector_overlay_tracks">Overlay tracks</string>
     <string name="inspector_text_overlays">Text overlays</string>
-    <string name="inspector_effects">Effects</string>
+    <string name="inspector_effects">مؤثرات</string>
     <string name="inspector_keyframes">Keyframes</string>
     <string name="inspector_duration">Duration</string>
     <string name="inspector_missing_media">%1$d missing media file(s)</string>
@@ -3810,7 +3810,7 @@
     <string name="settings_diagnostic_raw_error_text">Include raw encoder errors</string>
     <string name="settings_diagnostic_raw_error_text_description">Adds the exact error text from the encoder to a shared diagnostics bundle. Off by default: an encoder error can quote a file name or caption, and it cannot be redacted reliably. Without it, two different failures can look identical to whoever reads the report.</string>
     <string name="ai_caption_analysis_failed_toast">Captions could not be generated (%1$s). No conclusion was reached about the audio.</string>
-    <string name="settings_transcription_language">Caption language</string>
+    <string name="settings_transcription_language">لغة الترجمة</string>
     <string name="settings_transcription_language_description">What Auto Captions listens for. English runs on the English model, and other languages need the multilingual one.</string>
     <string name="settings_transcription_language_follow_app">Match app language (%1$s)</string>
     <string name="settings_whisper_multilingual_model">Whisper Multilingual (Speech-to-Text)</string>

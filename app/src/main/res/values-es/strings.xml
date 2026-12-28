@@ -890,7 +890,7 @@
     <string name="panel_text_editor_letter_spacing">Espaciado entre letras</string>
     <string name="panel_text_editor_line_height">Altura de línea</string>
     <string name="panel_text_editor_rotation">Rotación</string>
-    <string name="audio_title">Audio</string>
+    <string name="audio_title">صوت</string>
     <string name="audio_volume">Volumen</string>
     <string name="audio_record_voiceover">Grabar voz en off</string>
     <string name="audio_voiceover">Voz en off</string>
@@ -1168,7 +1168,7 @@
     <string name="media_picker_subtitle">Incorpore metraje, fotografías, audio o un clip devuelto por la app de cámara.</string>
     <string name="media_picker_video">Vídeo</string>
     <string name="media_picker_image">Imagen</string>
-    <string name="media_picker_audio">Audio</string>
+    <string name="media_picker_audio">صوت</string>
     <string name="media_picker_library_title">Importar desde la biblioteca</string>
     <string name="media_picker_library_description">Importe el tipo de fuente exacto que necesita y mantenga estables los medios seleccionados para editarlos.</string>
     <string name="media_picker_video_description">Agregue clips listos para la línea de tiempo desde su galería o explorador de archivos.</string>
@@ -1434,7 +1434,7 @@
     <string name="editor_timeline_status_cd">Estado de la línea de tiempo: %1$s</string>
     <string name="editor_mode_chip_cd">Modo del editor: %1$s</string>
     <string name="tool_tab_edit">Editar</string>
-    <string name="tool_tab_audio">Audio</string>
+    <string name="tool_tab_audio">صوت</string>
     <string name="tool_tab_text">Texto</string>
     <string name="tool_tab_effects">Efectos</string>
     <string name="tool_tab_aspect">Aspecto</string>
@@ -1524,7 +1524,7 @@
     <string name="tool_marker_list">Marcador\nLista</string>
     <string name="tool_project_inspector">Info del\nproyecto</string>
     <string name="tool_add_media">Add Media</string>
-    <string name="tool_export">Export</string>
+    <string name="tool_export">تصدير</string>
     <string name="tool_undo">Undo</string>
     <string name="tool_redo">Redo</string>
     <string name="tool_search">Search tools</string>
@@ -2076,7 +2076,7 @@
     <string name="media_diagnostics_color">Color %1$s</string>
     <string name="media_diagnostics_color_unknown">Confianza desconocida</string>
     <string name="media_diagnostics_video_track">Vídeo</string>
-    <string name="media_diagnostics_audio_track">Audio</string>
+    <string name="media_diagnostics_audio_track">صوت</string>
     <string name="media_diagnostics_track">%1$s · %2$s · idioma %3$s</string>
     <string name="media_diagnostics_language_unknown">idioma desconocido</string>
     <string name="media_diagnostics_unknown">desconocido</string>
@@ -2174,7 +2174,7 @@
     <string name="mixer_reference_output">Salida de referencia</string>
     <string name="mixer_adjust_processor_description">Ajusta el procesador seleccionado en tiempo real mientras la vista previa sigue reproduciéndose arriba.</string>
     <string name="mixer_track_type_video">Vídeo</string>
-    <string name="mixer_track_type_audio">Audio</string>
+    <string name="mixer_track_type_audio">صوت</string>
     <string name="mixer_track_type_overlay">Superposición</string>
     <string name="mixer_track_type_text">Texto</string>
     <string name="mixer_track_type_adjustment">Ajuste</string>
@@ -2777,7 +2777,7 @@
     <string name="timeline_toggle_lock">Alternar bloqueo de pista</string>
     <string name="timeline_adjustment_track">Pista de ajuste</string>
     <string name="timeline_video_track_short">Vídeo</string>
-    <string name="timeline_audio_track_short">Audio</string>
+    <string name="timeline_audio_track_short">صوت</string>
     <string name="timeline_overlay_track_short">Superposición</string>
     <string name="timeline_text_track_short">Texto</string>
     <string name="timeline_adjustment_track_short">Ajustar</string>
