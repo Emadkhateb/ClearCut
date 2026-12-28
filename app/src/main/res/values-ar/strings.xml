@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">كلير كت</string>
+    <string name="manual_edit">مونتاج يدوي</string>
+    <string name="command_edit">مونتاج كامل بالأوامر</string>
+    <string name="quick_tools">الأدوات السريعة</string>
+    <string name="previous_projects">المشاريع السابقة</string>
+    <string name="smart_edit">المونتاج الذكي</string>
+    <string name="gemini_api_key">مفتاح Google Gemini API</string>
+    <string name="save_api_key">حفظ المفتاح</string>
+    <string name="transcribing">جاري تفريغ الكلام...</string>
+    <string name="generating_captions">جاري توليد الترجمات...</string>
+    <string name="done">تم</string>
+    <string name="cancel">إلغاء</string>
+    <string name="close">إغلاق</string>
+    <string name="text">نصوص</string>
+    <string name="audio">صوت</string>
+    <string name="templates">قوالب</string>
+    <string name="export">تصدير</string>
+    <string name="new_project">مشروع جديد</string>
+</resources>

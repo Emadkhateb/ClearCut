@@ -80,15 +80,25 @@ object ClearCutAccents {
     val Rosewater = Mocha.Rosewater
 }
 
+// EditFast palette
+object EditFastColors {
+    val Background = Color(0xFF090A0F)
+    val Card = Color(0xFF13151D)
+    val Gold = Color(0xFFE2C275)
+    val GoldDark = Color(0xFFB89B5E)
+    val Text = Color(0xFFF4F7FA)
+    val Subtext = Color(0xFF87919F)
+}
+
 private val ClearCutDarkColorScheme = darkColorScheme(
-    primary = Mocha.Sky,
-    onPrimary = Mocha.Crust,
-    primaryContainer = Mocha.Sky.copy(alpha = 0.18f),
-    onPrimaryContainer = Mocha.Sky,
-    secondary = Mocha.Peach,
-    onSecondary = Mocha.Crust,
-    secondaryContainer = Mocha.Peach.copy(alpha = 0.16f),
-    onSecondaryContainer = Mocha.Peach,
+    primary = EditFastColors.Gold,
+    onPrimary = EditFastColors.Background,
+    primaryContainer = EditFastColors.Gold.copy(alpha = 0.18f),
+    onPrimaryContainer = EditFastColors.Gold,
+    secondary = EditFastColors.GoldDark,
+    onSecondary = EditFastColors.Background,
+    secondaryContainer = EditFastColors.GoldDark.copy(alpha = 0.16f),
+    onSecondaryContainer = EditFastColors.GoldDark,
     tertiary = Mocha.Mauve,
     onTertiary = Mocha.Crust,
     tertiaryContainer = Mocha.Mauve.copy(alpha = 0.16f),
@@ -97,24 +107,24 @@ private val ClearCutDarkColorScheme = darkColorScheme(
     onError = Mocha.Crust,
     errorContainer = Mocha.Red.copy(alpha = 0.3f),
     onErrorContainer = Mocha.Red,
-    background = Mocha.Midnight,
-    onBackground = Mocha.Text,
-    surface = Mocha.Panel,
-    onSurface = Mocha.Text,
-    surfaceVariant = Mocha.PanelRaised,
-    onSurfaceVariant = Mocha.Subtext1,
+    background = EditFastColors.Background,
+    onBackground = EditFastColors.Text,
+    surface = EditFastColors.Card,
+    onSurface = EditFastColors.Text,
+    surfaceVariant = EditFastColors.Card,
+    onSurfaceVariant = EditFastColors.Subtext,
     outline = Mocha.CardStrokeStrong,
     outlineVariant = Mocha.CardStroke,
-    inverseSurface = Mocha.Text,
-    inverseOnSurface = Mocha.Base,
-    inversePrimary = Mocha.Lavender,
-    surfaceDim = Mocha.Crust,
-    surfaceBright = Mocha.PanelHighest,
-    surfaceContainerLowest = Mocha.Midnight,
-    surfaceContainerLow = Mocha.Panel,
-    surfaceContainer = Mocha.Mantle,
-    surfaceContainerHigh = Mocha.PanelRaised,
-    surfaceContainerHighest = Mocha.PanelHighest
+    inverseSurface = EditFastColors.Text,
+    inverseOnSurface = EditFastColors.Background,
+    inversePrimary = EditFastColors.GoldDark,
+    surfaceDim = EditFastColors.Background,
+    surfaceBright = EditFastColors.Card,
+    surfaceContainerLowest = EditFastColors.Background,
+    surfaceContainerLow = EditFastColors.Card,
+    surfaceContainer = EditFastColors.Background,
+    surfaceContainerHigh = EditFastColors.Card,
+    surfaceContainerHighest = EditFastColors.Card
 )
 
 private val ClearCutHighContrastColorScheme = darkColorScheme(
@@ -238,33 +248,33 @@ object ClearCutThemeDefaults {
         AppearanceMode.DARK -> ClearCutSemanticColors(
             mode = AppearanceMode.DARK,
             highContrast = false,
-            background = Mocha.Midnight,
-            backgroundMid = Mocha.Mantle,
-            panel = Mocha.Panel,
-            panelRaised = Mocha.PanelRaised,
-            panelHighest = Mocha.PanelHighest,
+            background = EditFastColors.Background,
+            backgroundMid = EditFastColors.Background,
+            panel = EditFastColors.Card,
+            panelRaised = EditFastColors.Card,
+            panelHighest = EditFastColors.Card,
             cardStroke = Mocha.CardStroke,
             cardStrokeStrong = Mocha.CardStrokeStrong,
-            text = Mocha.Text,
-            subtext = Mocha.Subtext0,
-            subtextStrong = Mocha.Subtext1,
-            disabledText = Mocha.Subtext0,
-            accent = Mocha.Sky,
-            accentSecondary = Mocha.Peach,
+            text = EditFastColors.Text,
+            subtext = EditFastColors.Subtext,
+            subtextStrong = EditFastColors.Text,
+            disabledText = EditFastColors.Subtext,
+            accent = EditFastColors.Gold,
+            accentSecondary = EditFastColors.GoldDark,
             success = Mocha.Green,
-            warning = Mocha.Peach,
+            warning = EditFastColors.Gold,
             danger = Mocha.Red,
-            focusRing = Mocha.Sky,
+            focusRing = EditFastColors.Gold,
             canvas = Color(0xFF000000),
-            selectedSurface = Mocha.Sky.copy(alpha = 0.14f),
-            disabledSurface = Mocha.PanelHighest.copy(alpha = 0.48f),
-            surfaceBase = Mocha.Base,
-            surfaceLow = Mocha.Surface0,
-            surface = Mocha.Surface1,
-            surfaceHigh = Mocha.Surface2,
+            selectedSurface = EditFastColors.Gold.copy(alpha = 0.14f),
+            disabledSurface = EditFastColors.Card.copy(alpha = 0.48f),
+            surfaceBase = EditFastColors.Background,
+            surfaceLow = EditFastColors.Background,
+            surface = EditFastColors.Card,
+            surfaceHigh = EditFastColors.Card,
             overlay = Mocha.Overlay0,
             overlayStrong = Mocha.Overlay1,
-            onAccent = Mocha.Crust,
+            onAccent = EditFastColors.Background,
         )
     }
 

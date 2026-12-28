@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ClearCut</string>
+    <string name="manual_edit">Manual Edit</string>
+    <string name="command_edit">Command-based Full Edit</string>
+    <string name="quick_tools">Quick Tools</string>
+    <string name="previous_projects">Previous Projects</string>
+    <string name="smart_edit">Smart Editing</string>
+    <string name="gemini_api_key">Google Gemini API Key</string>
+    <string name="save_api_key">Save API Key</string>
+    <string name="transcribing">Transcribing...</string>
+    <string name="generating_captions">Generating captions...</string>
+    <string name="new_project">New Project</string>
+    <string name="text">Text</string>
+    <string name="audio">Audio</string>
+    <string name="templates">Templates</string>
     <!-- Cut list / marker import -->
     <string name="cut_list_import_empty">Nothing to import. Paste time ranges or markers first.</string>
     <string name="cut_list_import_no_valid_rows">No valid rows. Fix %1$d line(s) first.</string>
