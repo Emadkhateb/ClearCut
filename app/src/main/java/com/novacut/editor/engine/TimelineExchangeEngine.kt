@@ -213,7 +213,7 @@ class TimelineExchangeEngine @Inject constructor(
         // Audio tracks, in timeline order
         ordered.filter { it.type == TrackType.AUDIO }
             .forEach { track ->
-                children.put(buildOtioTrack(track, "Audio", timebase))
+                children.put(buildOtioTrack(track, "صوت", timebase))
             }
 
         // Text overlays as a separate track with markers
@@ -259,7 +259,7 @@ class TimelineExchangeEngine @Inject constructor(
             put("kind", kind)
             // OTIO reads enabled=false as hidden and muted, so only a track that is both
             // (or a muted audio track) is written disabled; the metadata keeps the rest.
-            put("enabled", if (kind == "Audio") !track.isMuted else track.isVisible || !track.isMuted)
+            put("enabled", if (kind == "صوت") !track.isMuted else track.isVisible || !track.isMuted)
             put("children", children)
             put("metadata", JSONObject().apply {
                 put("clearcut_track_id", track.id)
@@ -602,7 +602,7 @@ class TimelineExchangeEngine @Inject constructor(
                 val trackJson = children.optJSONObject(i) ?: continue
                 val kind = trackJson.optString("kind", "Video")
                 val trackType = when (kind) {
-                    "Audio" -> TrackType.AUDIO
+                    "صوت" -> TrackType.AUDIO
                     else -> TrackType.VIDEO
                 }
 

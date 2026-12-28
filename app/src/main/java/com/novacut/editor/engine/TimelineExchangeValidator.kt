@@ -119,7 +119,7 @@ class TimelineExchangeValidator @Inject constructor() {
             if (audioTrackCount > 0) {
                 issues += Issue(
                     Severity.INFO,
-                    path = "Audio",
+                    path = "صوت",
                     message = "EDL audio rows export, but per-clip audio effects do not.",
                 )
             }
@@ -220,7 +220,7 @@ class TimelineExchangeValidator @Inject constructor() {
         if (droppedEffects > 0) {
             issues += Issue(
                 Severity.WARNING,
-                path = "Effects",
+                path = "مؤثرات",
                 message = "$droppedEffects effect(s) had no ClearCut equivalent and were dropped.",
                 suggestedFix = "Re-apply effects manually after import."
             )

@@ -530,19 +530,19 @@ enum class EditorMode(val label: String) {
 
 enum class EditorTool(val displayName: String) {
     NONE(""),
-    TRIM("Trim"),
-    SPLIT("Split"),
-    SPEED("Speed"),
-    EFFECTS("Effects"),
-    TEXT("Text"),
-    AUDIO("Audio"),
+    TRIM("قص"),
+    SPLIT("تقسيم"),
+    SPEED("السرعة"),
+    EFFECTS("مؤثرات"),
+    TEXT("نص"),
+    AUDIO("صوت"),
     TRANSITION("Transition"),
     TRANSFORM("Transform"),
     CROP("Crop"),
     MUTE_RANGE("Mute range"),
     AI("AI"),
     FREEZE_FRAME("Freeze"),
-    EXPORT("Export")
+    EXPORT("تصدير")
 }
 
 data class UndoAction(

@@ -310,8 +310,8 @@ object PrivacyDashboard {
      */
     fun controlSummary(entry: DashboardEntry): String {
         val parts = mutableListOf<String>()
-        if (entry.controls.canExport) parts += "Export"
-        if (entry.controls.canDelete) parts += "Delete"
+        if (entry.controls.canExport) parts += "تصدير"
+        if (entry.controls.canDelete) parts += "حذف"
         if (entry.controls.hasOptOut) parts += "Opt out"
         return if (parts.isEmpty()) "Read-only" else parts.joinToString(" · ")
     }

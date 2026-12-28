@@ -421,7 +421,7 @@ enum class BlendMode(val displayName: String) {
     NORMAL("Normal"),
     MULTIPLY("Multiply"),
     SCREEN("Screen"),
-    OVERLAY("Overlay"),
+    OVERLAY("طبقة إضافية"),
     DARKEN("Darken"),
     LIGHTEN("Lighten"),
     COLOR_DODGE("Color Dodge"),

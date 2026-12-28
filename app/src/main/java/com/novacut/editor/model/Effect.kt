@@ -74,7 +74,7 @@ enum class EffectType(val displayName: String, val category: EffectCategory) {
     BG_REMOVAL("BG Removal", EffectCategory.KEYING),
 
     // Speed
-    SPEED("Speed", EffectCategory.SPEED),
+    SPEED("السرعة", EffectCategory.SPEED),
     REVERSE("Reverse", EffectCategory.SPEED);
 
     companion object {
@@ -160,7 +160,7 @@ enum class EffectType(val displayName: String, val category: EffectCategory) {
                     mapOf("intensity" to ParamRange("Intensity", 0f, 1f))
                 RADIAL_BLUR, MOTION_BLUR, FISHEYE ->
                     mapOf("intensity" to ParamRange("Intensity", 0f, 1f))
-                SPEED -> mapOf("value" to ParamRange("Speed", 0.1f, 100f))
+                SPEED -> mapOf("value" to ParamRange("السرعة", 0.1f, 100f))
                 else -> emptyMap()
             }
             return defaults.keys.associateWith { key ->
@@ -174,11 +174,11 @@ enum class EffectType(val displayName: String, val category: EffectCategory) {
 
 enum class EffectCategory(val displayName: String) {
     COLOR("Color"),
-    FILTER("Filters"),
+    FILTER("فلاتر"),
     BLUR("Blur"),
     DISTORTION("Distortion"),
     KEYING("Keying"),
-    SPEED("Speed")
+    SPEED("السرعة")
 }
 
 data class AudioEffect(

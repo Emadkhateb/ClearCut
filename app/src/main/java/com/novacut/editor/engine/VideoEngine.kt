@@ -2759,7 +2759,7 @@ class VideoEngine @Inject constructor(
             // LoudnessCodecController to the input decoder internally; the
             // app deliberately does not reflect into Transformer's private
             // codec or create an unattached controller.
-            logAndroid15LoudnessIntegration("Export")
+            logAndroid15LoudnessIntegration("تصدير")
             val encoderFactory = DefaultEncoderFactory.Builder(context)
                 .setEnableCodecDbLite(true)
                 .setRequestedVideoEncoderSettings(

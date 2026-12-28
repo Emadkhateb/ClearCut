@@ -293,7 +293,7 @@ private fun ChapterRow(
             ) {
                 ChapterAction(
                     icon = if (isEditing) Icons.Default.Check else Icons.Default.Edit,
-                    label = if (isEditing) "Save" else "Edit",
+                    label = if (isEditing) "حفظ" else "Edit",
                     accent = if (isEditing) ClearCutAccents.Green else semanticColors.subtext,
                     contentDescription = stringResource(
                         if (isEditing) R.string.cd_chapter_save else R.string.cd_chapter_edit
@@ -303,7 +303,7 @@ private fun ChapterRow(
                 Spacer(modifier = Modifier.width(8.dp))
                 ChapterAction(
                     icon = Icons.Default.Delete,
-                    label = "Delete",
+                    label = "حذف",
                     accent = ClearCutAccents.Red,
                     contentDescription = stringResource(R.string.cd_chapter_delete),
                     onClick = onDelete

@@ -372,7 +372,7 @@ class ExportDelegate(
                         config.audioCodec.label
                     } else config.codec.label,
                     resolutionLabel = if (config.exportAudioOnly || config.exportStemsOnly) {
-                        "Audio"
+                        "صوت"
                     } else config.resolution.label,
                     frameRate = config.frameRate,
                     exportAudioOnly = config.exportAudioOnly,

@@ -341,7 +341,7 @@ fun buildExportHistoryEntry(
         },
         resolutionLabel = when {
             config.captureFrameOnly -> "Still frame"
-            config.exportAudioOnly || config.exportStemsOnly -> "Audio"
+            config.exportAudioOnly || config.exportStemsOnly -> "صوت"
             else -> config.resolution.label
         },
         frameRate = config.frameRate,

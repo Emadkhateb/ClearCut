@@ -5,7 +5,7 @@ package com.novacut.editor.engine
  * dynamic half that complements the static `res/xml/shortcuts.xml` entries.
  *
  * Static shortcuts in `res/xml/shortcuts.xml` cover the two project-agnostic
- * actions ("New Project", "Recent Projects") via `<meta-data android:name=
+ * actions ("مشروع جديد", "المشاريع الأخيرة") via `<meta-data android:name=
  * "android.app.shortcuts">`. They're available the moment the app installs,
  * and MainActivity routes them into the same new-project and recent-project
  * flows as the visible dashboard controls.

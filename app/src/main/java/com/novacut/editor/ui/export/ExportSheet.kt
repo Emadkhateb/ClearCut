@@ -635,7 +635,7 @@ fun ExportSheet(
                 body = stringResource(R.string.export_subtitle),
                 primaryLabel = stringResource(R.string.done),
                 onPrimary = onClose,
-                // "Done" after a user-initiated cancel is informational, not celebratory.
+                // "تم" after a user-initiated cancel is informational, not celebratory.
                 primaryStyle = PrimaryStyle.Quiet
             )
             return

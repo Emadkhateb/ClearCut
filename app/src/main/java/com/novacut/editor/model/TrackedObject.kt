@@ -74,7 +74,7 @@ enum class TrackedObjectCategory(val displayName: String) {
     VEHICLE("Vehicle"),
     LICENSE_PLATE("License plate"),
     ANIMAL("Animal"),
-    TEXT("Text"),
+    TEXT("نص"),
     PRODUCT("Product")
 }
 

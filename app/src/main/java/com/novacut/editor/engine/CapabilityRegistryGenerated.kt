@@ -5,7 +5,7 @@ internal object CapabilityRegistryGenerated {
     val capabilities: List<CapabilityRecord> = listOf(
         CapabilityRecord(
             id = "auto_captions",
-            name = "Auto Captions",
+            name = "ترجمة تلقائية",
             engine = "ONNX Runtime Whisper: tiny.en for English, whisper-base int8 for 99 languages (separate downloads)",
             onDevice = "Yes",
             status = "available",

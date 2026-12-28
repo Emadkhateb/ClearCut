@@ -63,7 +63,7 @@ object CommandRegistry {
     }
 
     private fun MutableList<CommandEntry>.addTextCommands() {
-        val cat = "Text"
+        val cat = "نص"
         add(CommandEntry("add_text", Icons.Default.Title, R.string.tool_add_text, cat))
         add(CommandEntry("text_templates", Icons.Default.Dashboard, R.string.tool_text_templates, cat))
         add(CommandEntry("captions", Icons.Default.ClosedCaption, R.string.tool_captions, cat, requiresClip = true))
