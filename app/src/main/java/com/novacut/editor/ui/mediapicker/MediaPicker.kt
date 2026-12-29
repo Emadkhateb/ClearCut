@@ -909,9 +909,24 @@ private fun buildMediaPickerSelection(
             }
         }
     }
+    val stableUri = if (uri.scheme == "content") {
+        try {
+            val dir = java.io.File(context.filesDir, "imported_media").apply { mkdirs() }
+            val ext = displayName.substringAfterLast(".", "mp4").take(5).ifBlank { "mp4" }
+            val dest = java.io.File(dir, "media_" + System.currentTimeMillis() + "_" + kotlin.math.abs(uri.hashCode()) + "." + ext)
+            if (!dest.exists()) {
+                context.contentResolver.openInputStream(uri)?.use { input ->
+                    dest.outputStream().use { output -> input.copyTo(output) }
+                }
+            }
+            if (dest.exists() && dest.length() > 0L) android.net.Uri.fromFile(dest) else uri
+        } catch (_: Exception) {
+            uri
+        }
+    } else uri
     return MediaPickerSelection(
         id = id,
-        uri = uri,
+        uri = stableUri,
         mediaType = mediaType,
         displayName = displayName,
         captureTimeMs = captureTimeMs,
