@@ -978,7 +978,7 @@ private fun releasePersistedReadPermission(
     uri: Uri
 ) {
     try {
-        context.contentResolver.releasePersistableUriPermission(
+        // disabled releasePersistableUriPermission(
             uri,
             android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
         )
