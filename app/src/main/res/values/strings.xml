@@ -1220,25 +1220,25 @@
     <string name="state_off">Off</string>
 
     <!-- MediaPicker -->
-    <string name="media_picker_title">Add Media</string>
+    <string name="media_picker_title">إضافة وسائط</string>
     <string name="media_picker_subtitle">Bring in footage, photos, audio, or a clip returned from your camera app.</string>
-    <string name="media_picker_video">Video</string>
-    <string name="media_picker_image">Image</string>
+    <string name="media_picker_video">فيديو</string>
+    <string name="media_picker_image">صورة</string>
     <string name="media_picker_audio">صوت</string>
-    <string name="media_picker_library_title">Import from Library</string>
-    <string name="media_picker_library_description">Import the exact source type you need and keep picked media stable for editing.</string>
-    <string name="media_picker_video_description">Add timeline-ready clips from your gallery or file browser.</string>
-    <string name="media_picker_image_description">Add stills, title graphics, overlays, or visual references.</string>
-    <string name="media_picker_audio_description">Add music, voiceover, ambience, or sound effects.</string>
-    <string name="media_picker_select_multiple">Select Multiple Files</string>
+    <string name="media_picker_library_title">استيراد من المكتبة</string>
+    <string name="media_picker_library_description">اختر نوع الوسائط المطلوب لإضافته إلى مشروعك بجودة ثابتة.</string>
+    <string name="media_picker_video_description">أضف مقاطع فيديو جاهزة من المعرض أو مدير الملفات.</string>
+    <string name="media_picker_image_description">أضف صوراً ثابتة أو خلفيات أو طبقات بصرية.</string>
+    <string name="media_picker_audio_description">أضف موسيقى أو تعليقاً صوتياً أو مؤثرات صوتية.</string>
+    <string name="media_picker_select_multiple">تحديد عدة ملفات</string>
     <string name="media_picker_multi_description">Select multiple photos or videos in one pass.</string>
     <string name="media_picker_record_video">Open Camera App</string>
     <string name="media_picker_capture_title">External Camera Handoff</string>
     <string name="media_picker_capture_description">ClearCut opens your device camera app, receives only the returned clip, and does not request camera permission for this handoff.</string>
     <string name="media_picker_source_photo_picker">System photo picker</string>
-    <string name="media_picker_source_files">File picker</string>
-    <string name="media_picker_source_audio">Audio files</string>
-    <string name="media_picker_source_kept_local">Imports stay available offline</string>
+    <string name="media_picker_source_files">متصفح الملفات</string>
+    <string name="media_picker_source_audio">ملفات صوتية</string>
+    <string name="media_picker_source_kept_local">تبقى الملفات متاحة دون إنترنت</string>
     <string name="media_picker_local_copy_failed">ClearCut couldn\'t keep that media available locally. Try choosing it again.</string>
     <string name="media_picker_camera_handoff_failed">ClearCut couldn\'t open a camera app. Try importing a clip from your library instead.</string>
     <string name="media_picker_camera_empty_capture">The camera app returned an empty clip. Try recording again or import a clip from your library.</string>
@@ -1476,7 +1476,7 @@
     <string name="editor_undo">Undo</string>
     <string name="editor_redo">Redo</string>
     <string name="editor_more">More</string>
-    <string name="editor_add_media">Add Media</string>
+    <string name="editor_add_media">إضافة وسائط</string>
     <string name="editor_add_media_cd">Add media</string>
     <string name="editor_add_track">Add Track</string>
     <string name="editor_add_track_cd">Add track</string>
@@ -1599,7 +1599,7 @@
     <string name="tool_multi_cam">Multi\nCam</string>
     <string name="tool_marker_list">Marker\nList</string>
     <string name="tool_project_inspector">Project\nInfo</string>
-    <string name="tool_add_media">Add Media</string>
+    <string name="tool_add_media">إضافة وسائط</string>
     <string name="tool_export">تصدير</string>
     <string name="tool_undo">Undo</string>
     <string name="tool_redo">Redo</string>
@@ -2189,7 +2189,7 @@
     <string name="media_diagnostics_rotation">Rotation %1$d°</string>
     <string name="media_diagnostics_color">Color %1$s</string>
     <string name="media_diagnostics_color_unknown">Unknown confidence</string>
-    <string name="media_diagnostics_video_track">Video</string>
+    <string name="media_diagnostics_video_track">فيديو</string>
     <string name="media_diagnostics_audio_track">صوت</string>
     <string name="media_diagnostics_track">%1$s · %2$s · language %3$s</string>
     <string name="media_diagnostics_language_unknown">unknown language</string>
@@ -2247,7 +2247,7 @@
     <string name="autosave_saved">Saved</string>
     <string name="autosave_failed">Save failed</string>
     <string name="autosave_unsaved">Unsaved changes</string>
-    <string name="edit_confidence_autosave_ready">Autosave ready</string>
+    <string name="edit_confidence_autosave_ready">الحفظ التلقائي جاهز</string>
     <string name="edit_confidence_undo_redo">%1$d undo / %2$d redo</string>
 
     <!-- Clip Labels -->
@@ -2299,7 +2299,7 @@
     <string name="mixer_master_bus">Master bus</string>
     <string name="mixer_reference_output">Reference output</string>
     <string name="mixer_adjust_processor_description">Adjust the selected processor in real time while the preview keeps playing above.</string>
-    <string name="mixer_track_type_video">Video</string>
+    <string name="mixer_track_type_video">فيديو</string>
     <string name="mixer_track_type_audio">صوت</string>
     <string name="mixer_track_type_overlay">طبقة إضافية</string>
     <string name="mixer_track_type_text">نص</string>
@@ -2998,7 +2998,7 @@
     <string name="timeline_toggle_mute">Toggle track mute</string>
     <string name="timeline_toggle_lock">Toggle track lock</string>
     <string name="timeline_adjustment_track">Adjustment Track</string>
-    <string name="timeline_video_track_short">Video</string>
+    <string name="timeline_video_track_short">فيديو</string>
     <string name="timeline_audio_track_short">صوت</string>
     <string name="timeline_overlay_track_short">طبقة إضافية</string>
     <string name="timeline_text_track_short">نص</string>
@@ -3124,7 +3124,7 @@
 
     <!-- Timeline controls -->
     <string name="cd_add_marker">Add Marker</string>
-    <string name="radial_action_add_media">Add Media</string>
+    <string name="radial_action_add_media">إضافة وسائط</string>
     <string name="radial_action_add_text">Add Text</string>
     <string name="radial_action_add_audio">Add Audio</string>
     <string name="radial_action_record">Record</string>
