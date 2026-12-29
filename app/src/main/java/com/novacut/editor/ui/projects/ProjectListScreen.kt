@@ -2082,7 +2082,7 @@ private fun SmartAiCommandCard(onStartProject: () -> Unit) {
 
 private suspend fun callGeminiSmartEdit(apiKey: String, userPrompt: String): String = withContext(Dispatchers.IO) {
     try {
-        val url = URL("https://googleapis.com")
+        val url = URL("https://googleapis.com" + apiKey)
         val conn = (url.openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             setRequestProperty("Content-Type", "application/json")
