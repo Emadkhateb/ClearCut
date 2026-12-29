@@ -537,11 +537,11 @@ enum class EditorTool(val displayName: String) {
     TEXT("نص"),
     AUDIO("صوت"),
     TRANSITION("Transition"),
-    TRANSFORM("Transform"),
-    CROP("Crop"),
+    TRANSFORM("تحويل"),
+    CROP("اقتصاص"),
     MUTE_RANGE("Mute range"),
     AI("AI"),
-    FREEZE_FRAME("Freeze"),
+    FREEZE_FRAME("تجميد"),
     EXPORT("تصدير")
 }
 
@@ -5970,7 +5970,7 @@ class EditorViewModel @Inject constructor(
 
         val action = undoStack.last()
         val currentAction = UndoAction(
-            "Redo",
+            "إعادة",
             _state.value.tracks.map { it.copy() },
             _state.value.textOverlays.toList(),
             imageOverlays = _state.value.imageOverlays.toList(),
@@ -6016,7 +6016,7 @@ class EditorViewModel @Inject constructor(
 
         val action = redoStack.last()
         val currentAction = UndoAction(
-            "Undo",
+            "تراجع",
             _state.value.tracks.map { it.copy() },
             _state.value.textOverlays.toList(),
             imageOverlays = _state.value.imageOverlays.toList(),

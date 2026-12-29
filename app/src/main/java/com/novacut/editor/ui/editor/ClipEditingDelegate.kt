@@ -514,7 +514,7 @@ class ClipEditingDelegate(
     /**
      * Stamp a delete into the rolling window; if the threshold is crossed
      * inside the window, raise a one-shot banner on state so the UI can
-     * offer "Undo" without forcing the user to hunt for the overflow menu.
+     * offer "تراجع" without forcing the user to hunt for the overflow menu.
      * Each emission gets a fresh nonce so a second burst (e.g. user keeps
      * deleting past the banner) re-shows instead of being deduped by
      * Compose's structural equality check.

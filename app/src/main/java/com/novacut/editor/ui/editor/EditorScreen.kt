@@ -1625,10 +1625,10 @@ private fun PinnacleMediaLibraryPanel(
     val toolTiles = remember(selectedTab) {
         when (selectedTab) {
             PinnacleMediaTab.MEDIA -> listOf(
-                PinnacleToolTile("Add Media", "استيراد", Icons.Default.Add, PinnacleStudioColors.AccentOrange, "add_media"),
+                PinnacleToolTile("إضافة وسائط", "استيراد", Icons.Default.Add, PinnacleStudioColors.AccentOrange, "add_media"),
                 PinnacleToolTile("Media Manager", "Project", Icons.Default.Folder, PinnacleStudioColors.ClipVideoBlue, "media_manager"),
                 PinnacleToolTile("PIP Layout", "طبقة إضافية", Icons.Default.Layers, PinnacleStudioColors.ClipVideoBlue, "pip", requiresClip = true, disabledActionId = "pip_disabled"),
-                PinnacleToolTile("Transform", "Scale / Pos", Icons.Default.Crop, PinnacleStudioColors.ClipVideoBlue, "transform"),
+                PinnacleToolTile("تحويل", "Scale / Pos", Icons.Default.Crop, PinnacleStudioColors.ClipVideoBlue, "transform"),
                 PinnacleToolTile("Speed Curve", "Time", Icons.Default.Speed, PinnacleStudioColors.ClipVideoBlue, "speed"),
                 PinnacleToolTile("Freeze Frame", "Snapshot", Icons.Default.FilterFrames, PinnacleStudioColors.ClipVideoBlue, "freeze")
             )
@@ -1637,22 +1637,22 @@ private fun PinnacleMediaLibraryPanel(
                 PinnacleToolTile("Effects FX", "فلاتر", Icons.Default.AutoAwesome, PinnacleStudioColors.AccentOrange, "effects", requiresClip = true, disabledActionId = "effects_disabled"),
                 PinnacleToolTile("Color Grade", "LUTs", Icons.Default.Palette, PinnacleStudioColors.ClipVideoBlue, "color_grade", requiresClip = true, disabledActionId = "color_grade_disabled"),
                 PinnacleToolTile("Masks", "Shape", Icons.Default.AutoFixHigh, PinnacleStudioColors.AccentOrange, "masks", requiresClip = true, disabledActionId = "masks_disabled"),
-                PinnacleToolTile("Chroma Key", "Green Screen", Icons.Default.Tune, PinnacleStudioColors.ClipOverlayGreen, "chroma_key", requiresClip = true, disabledActionId = "chroma_key_disabled"),
+                PinnacleToolTile("عزل اللون", "Green Screen", Icons.Default.Tune, PinnacleStudioColors.ClipOverlayGreen, "chroma_key", requiresClip = true, disabledActionId = "chroma_key_disabled"),
                 PinnacleToolTile("AI Studio", "Smart Tools", Icons.Default.AutoAwesome, PinnacleStudioColors.AccentOrange, "ai_hub")
             )
             PinnacleMediaTab.TEXT -> listOf(
                 PinnacleToolTile("Add Title", "نص", Icons.Default.Title, PinnacleStudioColors.ClipOverlayGreen, "add_text"),
-                PinnacleToolTile("Templates", "Presets", Icons.Default.TextFields, PinnacleStudioColors.ClipOverlayGreen, "text_templates"),
-                PinnacleToolTile("Captions", "Subtitles", Icons.Default.ClosedCaption, PinnacleStudioColors.ClipOverlayGreen, "captions", requiresClip = true, disabledActionId = "captions_disabled"),
+                PinnacleToolTile("قوالب", "Presets", Icons.Default.TextFields, PinnacleStudioColors.ClipOverlayGreen, "text_templates"),
+                PinnacleToolTile("ترجمة", "Subtitles", Icons.Default.ClosedCaption, PinnacleStudioColors.ClipOverlayGreen, "captions", requiresClip = true, disabledActionId = "captions_disabled"),
                 PinnacleToolTile("Caption Style", "Gallery", Icons.Default.Palette, PinnacleStudioColors.ClipOverlayGreen, "caption_styles"),
                 PinnacleToolTile("ملصقات", "Graphics", Icons.Default.Layers, PinnacleStudioColors.AccentOrange, "stickers"),
                 PinnacleToolTile("Draw", "Sketch", Icons.Default.Brush, PinnacleStudioColors.ClipOverlayGreen, "draw")
             )
             PinnacleMediaTab.AUDIO -> listOf(
-                PinnacleToolTile("Add Audio", "Music", Icons.Default.MusicNote, PinnacleStudioColors.ClipAudioTeal, "audio_add"),
+                PinnacleToolTile("Add Audio", "موسيقى", Icons.Default.MusicNote, PinnacleStudioColors.ClipAudioTeal, "audio_add"),
                 PinnacleToolTile("Audio Tool", "مستوى الصوت", Icons.Default.VolumeUp, PinnacleStudioColors.ClipAudioTeal, "audio_tool"),
                 PinnacleToolTile("Audio Mixer", "Channels", Icons.Default.GraphicEq, PinnacleStudioColors.ClipAudioTeal, "audio_mixer"),
-                PinnacleToolTile("Voiceover", "Record", Icons.Default.Mic, PinnacleStudioColors.PlayheadRed, "voiceover_direct"),
+                PinnacleToolTile("تعليق صوتي", "Record", Icons.Default.Mic, PinnacleStudioColors.PlayheadRed, "voiceover_direct"),
                 PinnacleToolTile("Auto Duck", "Balance", Icons.Default.Tune, PinnacleStudioColors.ClipAudioTeal, "auto_duck"),
                 PinnacleToolTile("Denoise", "Clean", Icons.Default.AutoFixHigh, PinnacleStudioColors.ClipAudioTeal, "noise_reduction")
             )
