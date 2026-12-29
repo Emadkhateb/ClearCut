@@ -1,5 +1,12 @@
 package com.novacut.editor.ui.projects
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.net.HttpURLConnection
+import java.net.URL
+import org.json.JSONArray
+import org.json.JSONObject
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -1195,6 +1202,8 @@ private fun ProjectEmptyState(
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center
                 )
+                SmartAiCommandCard(onStartProject = onCreateProject)
+
                 ProjectActionRow(
                     primaryLabel = stringResource(R.string.projects_show_all),
                     primaryIcon = Icons.Default.Clear,
@@ -1956,5 +1965,159 @@ private fun TrashedProjectCard(
                 )
             }
         }
+    }
+}
+
+
+@Composable
+private fun SmartAiCommandCard(onStartProject: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember { context.getSharedPreferences("clearcut_ai_prefs", android.content.Context.MODE_PRIVATE) }
+    var apiKey by remember { mutableStateOf(prefs.getString("gemini_api_key", "") ?: "") }
+    var showKeyInput by remember { mutableStateOf(apiKey.isBlank()) }
+    var promptText by remember { mutableStateOf("") }
+    var aiResult by remember { mutableStateOf<String?>(null) }
+    var isLoading by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+
+    Surface(
+        modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp),
+        shape = RoundedCornerShape(16.dp),
+        color = Color(0xFF13151D),
+        border = BorderStroke(1.dp, Color(0xFFE2C275).copy(alpha = 0.45f))
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "✨ مونتاج ذكي بالأوامر (Gemini AI)",
+                    color = Color(0xFFE2C275),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold
+                )
+                TextButton(onClick = { showKeyInput = !showKeyInput }) {
+                    Text(
+                        text = if (apiKey.isBlank()) "إضافة مفتاح API" else "مفتاح API ✓",
+                        color = Color(0xFFE2C275),
+                        style = MaterialTheme.typography.labelSmall
+                    )
+                }
+            }
+
+            if (showKeyInput) {
+                OutlinedTextField(
+                    value = apiKey,
+                    onValueChange = {
+                        apiKey = it
+                        prefs.edit().putString("gemini_api_key", it.trim()).apply()
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text("ألصق مفتاح Google Gemini API المجاني هنا...", style = MaterialTheme.typography.bodySmall) },
+                    singleLine = true
+                )
+            }
+
+            OutlinedTextField(
+                value = promptText,
+                onValueChange = { promptText = it },
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("اكتب فكرتك: مثلاً اجعله ريلز سريع مع ترجمات عربية وتكبير...", style = MaterialTheme.typography.bodySmall) },
+                minLines = 2,
+                maxLines = 3
+            )
+
+            Button(
+                onClick = {
+                    if (apiKey.isBlank()) {
+                        showKeyInput = true
+                        aiResult = "يرجى إدخال مفتاح Google Gemini API المجاني أولاً."
+                        return@Button
+                    }
+                    if (promptText.isBlank()) {
+                        aiResult = "يرجى كتابة وصف المونتاج المطلوب أولاً."
+                        return@Button
+                    }
+                    isLoading = true
+                    aiResult = null
+                    scope.launch {
+                        aiResult = callGeminiSmartEdit(apiKey.trim(), promptText.trim())
+                        isLoading = false
+                    }
+                },
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFE2C275),
+                    contentColor = Color(0xFF090A0F)
+                ),
+                enabled = !isLoading
+            ) {
+                Text(
+                    text = if (isLoading) "جارٍ تحليل الأمر بالذكاء الاصطناعي..." else "توليد خطة المونتاج الذكية ✨",
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            aiResult?.let { result ->
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = Color(0xFF090A0F)
+                ) {
+                    Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(text = result, color = Color.White, style = MaterialTheme.typography.bodySmall)
+                        Button(
+                            onClick = onStartProject,
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF232736), contentColor = Color(0xFFE2C275))
+                        ) {
+                            Text("بدء تنفيذ المشروع في المحرر ←")
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private suspend fun callGeminiSmartEdit(apiKey: String, userPrompt: String): String = withContext(Dispatchers.IO) {
+    try {
+        val url = URL("https://googleapis.com")
+        val conn = (url.openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            setRequestProperty("Content-Type", "application/json")
+            doOutput = true
+            connectTimeout = 15000
+            readTimeout = 20000
+        }
+        val systemInstruction = "أنت مساعد مونتاج فيديو محترف لتطبيق ClearCut. أجب باللغة العربية الفصحى المختصرة والعملية في 4 نقاط واضحة: 1- الإيقاع والقص، 2- حركة الكاميرا والتكبير، 3- أسلوب الترجمة والنصوص، 4- المؤثرات الصوتية والألوان المناسبة."
+        val body = JSONObject().apply {
+            put("contents", JSONArray().apply {
+                put(JSONObject().apply {
+                    put("parts", JSONArray().apply {
+                        put(JSONObject().put("text", "$systemInstruction
+
+طلب المستخدم: $userPrompt"))
+                    })
+                })
+            })
+        }
+        conn.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
+        val code = conn.responseCode
+        val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+        val responseText = stream.bufferedReader().use { it.readText() }
+        if (code in 200..299) {
+            val json = JSONObject(responseText)
+            json.getJSONArray("candidates")
+                .getJSONObject(0)
+                .getJSONObject("content")
+                .getJSONArray("parts")
+                .getJSONObject(0)
+                .getString("text")
+        } else {
+            "تعذر الاتصال بـ Gemini API (رمز $code). تأكد من صحة المفتاح."
+        }
+    } catch (e: Exception) {
+        "حدث خطأ في الاتصال: ${e.localizedMessage ?: "تحقق من الإنترنت"}"
     }
 }
