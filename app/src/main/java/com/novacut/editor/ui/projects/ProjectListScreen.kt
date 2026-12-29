@@ -51,11 +51,11 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.video.VideoFrameDecoder
 import com.novacut.editor.R
-import com.novacut.editor.engine.IncomingDocumentImportPreview
-import com.novacut.editor.engine.IncomingDocumentImportStatus
+import com.novacut.editor.engine.IncomingDocumentاستيرادPreview
+import com.novacut.editor.engine.IncomingDocumentاستيرادStatus
 import com.novacut.editor.engine.IncomingDocumentItem
 import com.novacut.editor.engine.IncomingMediaItem
-import com.novacut.editor.engine.TimelineImportEngine
+import com.novacut.editor.engine.TimelineاستيرادEngine
 import com.novacut.editor.model.ExportConfig
 import com.novacut.editor.model.Project
 import com.novacut.editor.model.ProjectFilterMode
@@ -87,10 +87,10 @@ fun ProjectListScreen(
     onSettings: () -> Unit = {},
     openNewProject: Boolean = false,
     onNewProjectOpened: () -> Unit = {},
-    pendingImportItems: List<IncomingMediaItem> = emptyList(),
-    onPendingImportHandled: () -> Unit = {},
+    pendingاستيرادItems: List<IncomingMediaItem> = emptyList(),
+    onPendingاستيرادHandled: () -> Unit = {},
     pendingDocumentItems: List<IncomingDocumentItem> = emptyList(),
-    onPendingDocumentImportHandled: () -> Unit = {},
+    onPendingDocumentاستيرادHandled: () -> Unit = {},
     viewModel: ProjectListViewModel = hiltViewModel()
 ) {
     val projects by viewModel.projects.collectAsStateWithLifecycle()
@@ -104,14 +104,14 @@ fun ProjectListScreen(
     val loadFailed by viewModel.loadFailed.collectAsStateWithLifecycle()
     val toastMessage by viewModel.toastMessage.collectAsStateWithLifecycle()
     val operationState by viewModel.operationState.collectAsStateWithLifecycle()
-    val documentImportPreview by viewModel.documentImportPreview.collectAsStateWithLifecycle()
+    val documentاستيرادPreview by viewModel.documentاستيرادPreview.collectAsStateWithLifecycle()
     val crashReportNotice by viewModel.crashReportNotice.collectAsStateWithLifecycle()
     val crashReportSaving by viewModel.crashReportSaving.collectAsStateWithLifecycle()
     val actionsEnabled = operationState == null
     val currentLocale = LocalConfiguration.current.locales[0]
     val hasAnyProjects = projectTotalCount > 0
     var showTemplateSheet by remember { mutableStateOf(false) }
-    val templateImportLauncher = rememberLauncherForActivityResult(
+    val templateاستيرادLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
         if (uri != null) {
@@ -140,11 +140,11 @@ fun ProjectListScreen(
         }
     }
 
-    LaunchedEffect(pendingImportItems) {
-        if (pendingImportItems.isNotEmpty()) {
-            val items = pendingImportItems
-            onPendingImportHandled()
-            viewModel.createProjectFromImports(items) { projectId ->
+    LaunchedEffect(pendingاستيرادItems) {
+        if (pendingاستيرادItems.isNotEmpty()) {
+            val items = pendingاستيرادItems
+            onPendingاستيرادHandled()
+            viewModel.createProjectFromاستيرادs(items) { projectId ->
                 onProjectSelected(projectId)
             }
         }
@@ -153,7 +153,7 @@ fun ProjectListScreen(
     LaunchedEffect(pendingDocumentItems) {
         if (pendingDocumentItems.isNotEmpty()) {
             val items = pendingDocumentItems
-            onPendingDocumentImportHandled()
+            onPendingDocumentاستيرادHandled()
             viewModel.previewIncomingDocuments(items)
         }
     }
@@ -163,7 +163,7 @@ fun ProjectListScreen(
             .fillMaxSize()
             .testTag(ClearCutTestTags.PROJECTS_SCREEN)
     ) {
-        val importTemplate = { templateImportLauncher.launch(arrayOf("*/*")) }
+        val importTemplate = { templateاستيرادLauncher.launch(arrayOf("*/*")) }
         val showCollectionControls = projectTotalCount > 1 ||
             searchQuery.isNotBlank() ||
             filterMode != ProjectFilterMode.ALL
@@ -183,7 +183,7 @@ fun ProjectListScreen(
                 onClearSearch = { viewModel.setSearchQuery("") },
                 onSortModeChanged = viewModel::setSortMode,
                 onCreateProject = { showTemplateSheet = true },
-                onImportTemplate = importTemplate,
+                onاستيرادTemplate = importTemplate,
                 onOpenBundleFolder = { bundleFolderLauncher.launch(null) },
                 onSettings = onSettings,
                 showSearch = showCollectionControls,
@@ -543,7 +543,7 @@ fun ProjectListScreen(
                     }
                 },
                 onShareTemplate = viewModel::shareTemplate,
-                onImportTemplate = importTemplate,
+                onاستيرادTemplate = importTemplate,
                 onDeleteUserTemplate = viewModel::deleteUserTemplate,
                 userTemplates = userTemplates,
                 onDismiss = { showTemplateSheet = false },
@@ -551,11 +551,11 @@ fun ProjectListScreen(
             )
         }
 
-        documentImportPreview?.let { preview ->
-            IncomingDocumentImportDialog(
+        documentاستيرادPreview?.let { preview ->
+            IncomingDocumentاستيرادDialog(
                 preview = preview,
                 onConfirm = { viewModel.importPreviewedDocument(onProjectSelected) },
-                onDismiss = viewModel::dismissDocumentImportPreview,
+                onDismiss = viewModel::dismissDocumentاستيرادPreview,
                 onEdlFrameRateSelected = viewModel::changeEdlFrameRate,
                 frameRateChangeEnabled = actionsEnabled
             )
@@ -583,28 +583,28 @@ fun ProjectListScreen(
 
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
-private fun IncomingDocumentImportDialog(
-    preview: IncomingDocumentImportPreview,
+private fun IncomingDocumentاستيرادDialog(
+    preview: IncomingDocumentاستيرادPreview,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
     onEdlFrameRateSelected: (TimelineTimebase) -> Unit,
     frameRateChangeEnabled: Boolean,
 ) {
     val accent = when (preview.status) {
-        IncomingDocumentImportStatus.READY,
-        IncomingDocumentImportStatus.IMPORTED -> ClearCutAccents.Green
-        IncomingDocumentImportStatus.BLOCKED -> ClearCutAccents.Yellow
-        IncomingDocumentImportStatus.INVALID -> ClearCutAccents.Red
+        IncomingDocumentاستيرادStatus.READY,
+        IncomingDocumentاستيرادStatus.IMPORTED -> ClearCutAccents.Green
+        IncomingDocumentاستيرادStatus.BLOCKED -> ClearCutAccents.Yellow
+        IncomingDocumentاستيرادStatus.INVALID -> ClearCutAccents.Red
     }
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = {
             ClearCutDialogIcon(
                 icon = when (preview.status) {
-                    IncomingDocumentImportStatus.READY -> Icons.Default.Description
-                    IncomingDocumentImportStatus.IMPORTED -> Icons.Default.TaskAlt
-                    IncomingDocumentImportStatus.BLOCKED -> Icons.Default.PendingActions
-                    IncomingDocumentImportStatus.INVALID -> Icons.Default.ReportProblem
+                    IncomingDocumentاستيرادStatus.READY -> Icons.Default.Description
+                    IncomingDocumentاستيرادStatus.IMPORTED -> Icons.Default.TaskAlt
+                    IncomingDocumentاستيرادStatus.BLOCKED -> Icons.Default.PendingActions
+                    IncomingDocumentاستيرادStatus.INVALID -> Icons.Default.ReportProblem
                 },
                 accent = accent
             )
@@ -638,7 +638,7 @@ private fun IncomingDocumentImportDialog(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        TimelineImportEngine.EDL_FRAME_RATE_CHOICES.forEach { rate ->
+                        TimelineاستيرادEngine.EDL_FRAME_RATE_CHOICES.forEach { rate ->
                             ClearCutFilterChip(
                                 text = rate.frameRateLabel,
                                 selected = rate == selected,
@@ -654,7 +654,7 @@ private fun IncomingDocumentImportDialog(
             }
         },
         confirmButton = {
-            if (preview.canImportNow) {
+            if (preview.canاستيرادNow) {
                 TextButton(onClick = onConfirm) {
                     Text(stringResource(R.string.project_document_import_confirm))
                 }
@@ -704,7 +704,7 @@ private fun ProjectHomeHero(
     onClearSearch: () -> Unit,
     onSortModeChanged: (SortMode) -> Unit,
     onCreateProject: () -> Unit,
-    onImportTemplate: () -> Unit,
+    onاستيرادTemplate: () -> Unit,
     onOpenBundleFolder: () -> Unit,
     onSettings: () -> Unit,
     showSearch: Boolean,
@@ -772,7 +772,7 @@ private fun ProjectHomeHero(
             onPrimary = onCreateProject,
             secondaryLabel = stringResource(R.string.project_document_import_confirm),
             secondaryIcon = Icons.Default.FileOpen,
-            onSecondary = onImportTemplate,
+            onSecondary = onاستيرادTemplate,
             enabled = actionsEnabled,
             primaryTestTag = ClearCutTestTags.PROJECTS_CREATE_PROJECT
         )

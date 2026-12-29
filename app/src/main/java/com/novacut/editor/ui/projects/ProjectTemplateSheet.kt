@@ -127,7 +127,7 @@ fun ProjectTemplateSheet(
     onUserTemplateSelected: (UserTemplate) -> Unit = {},
     onDeleteUserTemplate: (String) -> Unit = {},
     onShareTemplate: (String) -> Unit = {},
-    onImportTemplate: () -> Unit = {},
+    onاستيرادTemplate: () -> Unit = {},
     userTemplates: List<UserTemplate> = emptyList(),
 ) {
     var pendingDeleteTemplate by remember { mutableStateOf<UserTemplate?>(null) }
@@ -214,7 +214,7 @@ fun ProjectTemplateSheet(
         Spacer(Modifier.height(14.dp))
 
         Surface(
-            onClick = onImportTemplate,
+            onClick = onاستيرادTemplate,
             modifier = Modifier.fillMaxWidth(),
             color = LocalClearCutColors.current.panelHighest,
             shape = RoundedCornerShape(Radius.xl),

@@ -22,8 +22,8 @@ import com.novacut.editor.R
 import com.novacut.editor.engine.AutoSaveState
 import com.novacut.editor.engine.CrashRecordStore
 import com.novacut.editor.engine.ProcessExitRecorder
-import com.novacut.editor.engine.IncomingDocumentImportPreview
-import com.novacut.editor.engine.IncomingDocumentImportRouter
+import com.novacut.editor.engine.IncomingDocumentاستيرادPreview
+import com.novacut.editor.engine.IncomingDocumentاستيرادRouter
 import com.novacut.editor.engine.IncomingDocumentIntentParser
 import com.novacut.editor.engine.IncomingDocumentItem
 import com.novacut.editor.engine.IncomingDocumentKind
@@ -35,10 +35,10 @@ import com.novacut.editor.engine.ProjectDocumentApplicator
 import com.novacut.editor.engine.ProductHealthLedger
 import com.novacut.editor.engine.HealthEvent
 import com.novacut.editor.engine.SettingsRepository
-import com.novacut.editor.engine.TemplateImportFailure
-import com.novacut.editor.engine.TemplateImportResult
+import com.novacut.editor.engine.TemplateاستيرادFailure
+import com.novacut.editor.engine.TemplateاستيرادResult
 import com.novacut.editor.engine.TemplateManager
-import com.novacut.editor.engine.MediaImportEngine
+import com.novacut.editor.engine.MediaاستيرادEngine
 import com.novacut.editor.engine.UserTemplate
 import com.novacut.editor.engine.VideoEngine
 import com.novacut.editor.engine.attachMediaAssetIdsToTracks
@@ -47,7 +47,7 @@ import com.novacut.editor.engine.deleteManagedMediaUri
 import com.novacut.editor.engine.IncomingMediaCopies
 import com.novacut.editor.engine.resolveMediaDisplayName
 import com.novacut.editor.engine.sanitizeFileName
-import com.novacut.editor.engine.sweepUnreferencedArchiveImports
+import com.novacut.editor.engine.sweepUnreferencedArchiveاستيرادs
 import com.novacut.editor.engine.sweepUnreferencedManagedMedia
 import com.novacut.editor.engine.db.ProjectDao
 import com.novacut.editor.engine.db.toProjectMediaAssetEntities
@@ -101,8 +101,8 @@ class ProjectListViewModel @Inject constructor(
     private val templateManager: TemplateManager,
     private val videoEngine: VideoEngine,
     private val settingsRepo: SettingsRepository,
-    private val mediaImportEngine: MediaImportEngine,
-    private val incomingDocumentImportRouter: IncomingDocumentImportRouter,
+    private val mediaاستيرادEngine: MediaاستيرادEngine,
+    private val incomingDocumentاستيرادRouter: IncomingDocumentاستيرادRouter,
     @ApplicationContext private val appContext: Context,
     private val productHealthLedger: ProductHealthLedger,
     private val crashRecordStore: CrashRecordStore,
@@ -146,8 +146,8 @@ class ProjectListViewModel @Inject constructor(
     private val _operationState = MutableStateFlow<ProjectListOperationState?>(null)
     val operationState: StateFlow<ProjectListOperationState?> = _operationState.asStateFlow()
 
-    private val _documentImportPreview = MutableStateFlow<IncomingDocumentImportPreview?>(null)
-    val documentImportPreview: StateFlow<IncomingDocumentImportPreview?> = _documentImportPreview.asStateFlow()
+    private val _documentاستيرادPreview = MutableStateFlow<IncomingDocumentاستيرادPreview?>(null)
+    val documentاستيرادPreview: StateFlow<IncomingDocumentاستيرادPreview?> = _documentاستيرادPreview.asStateFlow()
 
     private var toastDismissJob: Job? = null
 
@@ -553,7 +553,7 @@ class ProjectListViewModel @Inject constructor(
                         ).joinToString(" ")
                     )
                 } else {
-                    showToast(templateImportFailureMessage(importResult))
+                    showToast(templateاستيرادFailureMessage(importResult))
                 }
             } catch (e: Exception) {
                 AppLog.w("ProjectListVM", "Template import failed", e)
@@ -565,7 +565,7 @@ class ProjectListViewModel @Inject constructor(
     }
 
     /**
-     * The Projects screen's Import picker. Templates install the way they always have; any
+     * The Projects screen's استيراد picker. Templates install the way they always have; any
      * other document ClearCut recognizes (a timeline, a zipped Final Cut bundle) gets the
      * same read-only preview a shared file gets instead of going to the template reader.
      */
@@ -640,7 +640,7 @@ class ProjectListViewModel @Inject constructor(
                 val preview = withContext(Dispatchers.IO) {
                     // Settings keep the default rate within 1..120, which a timebase always accepts.
                     val rate = edlFrameRate ?: TimelineTimebase(settingsRepo.settings.first().defaultFrameRate)
-                    incomingDocumentImportRouter.preview(documents.first(), edlTimebase = rate)
+                    incomingDocumentاستيرادRouter.preview(documents.first(), edlTimebase = rate)
                 }.let { result ->
                     if (documents.size > 1) {
                         result.copy(
@@ -651,7 +651,7 @@ class ProjectListViewModel @Inject constructor(
                         result
                     }
                 }
-                _documentImportPreview.value = preview
+                _documentاستيرادPreview.value = preview
             } catch (e: Exception) {
                 AppLog.w("ProjectListVM", "Document import preview failed", e)
                 showToast(appContext.getString(R.string.project_document_import_failed))
@@ -663,13 +663,13 @@ class ProjectListViewModel @Inject constructor(
 
     /** Read the previewed EDL again at another frame rate; nothing is imported. */
     fun changeEdlFrameRate(rate: TimelineTimebase) {
-        val preview = _documentImportPreview.value ?: return
+        val preview = _documentاستيرادPreview.value ?: return
         if (preview.edlFrameRate == null || preview.edlFrameRate == rate) return
         previewIncomingDocuments(listOf(preview.item), edlFrameRate = rate)
     }
 
     fun importPreviewedDocument(onProjectCreated: (String) -> Unit = {}) {
-        val preview = _documentImportPreview.value ?: return
+        val preview = _documentاستيرادPreview.value ?: return
         if (preview.item.kind in TIMELINE_DOCUMENT_KINDS) {
             importPreviewedTimeline(preview, onProjectCreated)
             return
@@ -681,9 +681,9 @@ class ProjectListViewModel @Inject constructor(
             )
             try {
                 val imported = withContext(Dispatchers.IO) {
-                    incomingDocumentImportRouter.commit(preview.item)
+                    incomingDocumentاستيرادRouter.commit(preview.item)
                 }
-                _documentImportPreview.value = imported
+                _documentاستيرادPreview.value = imported
                 loadUserTemplates()
                 showToast(imported.title)
             } catch (e: Exception) {
@@ -696,7 +696,7 @@ class ProjectListViewModel @Inject constructor(
     }
 
     /** Make a new project from the previewed timeline file and open it. */
-    private fun importPreviewedTimeline(preview: IncomingDocumentImportPreview, onProjectCreated: (String) -> Unit) {
+    private fun importPreviewedTimeline(preview: IncomingDocumentاستيرادPreview, onProjectCreated: (String) -> Unit) {
         viewModelScope.launch {
             val operation = beginOperation(
                 title = appContext.getString(R.string.projects_operation_document_import_title),
@@ -709,7 +709,7 @@ class ProjectListViewModel @Inject constructor(
                         .takeIf { it.isNotBlank() }
                         ?.let(::normalizeProjectName)
                         ?: appContext.getString(R.string.project_imported_default_name)
-                    val document = incomingDocumentImportRouter.timelineProject(
+                    val document = incomingDocumentاستيرادRouter.timelineProject(
                         item = preview.item,
                         edlTimebase = preview.edlFrameRate ?: fallback,
                         name = name,
@@ -720,7 +720,7 @@ class ProjectListViewModel @Inject constructor(
                 if (projectId == null) {
                     showToast(appContext.getString(R.string.project_timeline_import_failed))
                 } else {
-                    _documentImportPreview.value = null
+                    _documentاستيرادPreview.value = null
                     onProjectCreated(projectId)
                 }
             } catch (e: Exception) {
@@ -732,19 +732,19 @@ class ProjectListViewModel @Inject constructor(
         }
     }
 
-    fun dismissDocumentImportPreview() {
-        _documentImportPreview.value = null
+    fun dismissDocumentاستيرادPreview() {
+        _documentاستيرادPreview.value = null
     }
 
-    private fun templateImportFailureMessage(result: TemplateImportResult): String {
+    private fun templateاستيرادFailureMessage(result: TemplateاستيرادResult): String {
         return when (result.failure) {
-            TemplateImportFailure.INCOMPATIBLE -> appContext.getString(R.string.project_template_import_incompatible)
-            TemplateImportFailure.OVERSIZED_FILE -> appContext.getString(R.string.project_template_import_too_large)
-            TemplateImportFailure.INVALID_JSON,
-            TemplateImportFailure.INVALID_STATE -> appContext.getString(R.string.project_template_import_invalid)
-            TemplateImportFailure.UNREADABLE_FILE,
-            TemplateImportFailure.WRITE_FAILED,
-            TemplateImportFailure.NONE -> appContext.getString(R.string.project_template_import_failed)
+            TemplateاستيرادFailure.INCOMPATIBLE -> appContext.getString(R.string.project_template_import_incompatible)
+            TemplateاستيرادFailure.OVERSIZED_FILE -> appContext.getString(R.string.project_template_import_too_large)
+            TemplateاستيرادFailure.INVALID_JSON,
+            TemplateاستيرادFailure.INVALID_STATE -> appContext.getString(R.string.project_template_import_invalid)
+            TemplateاستيرادFailure.UNREADABLE_FILE,
+            TemplateاستيرادFailure.WRITE_FAILED,
+            TemplateاستيرادFailure.NONE -> appContext.getString(R.string.project_template_import_failed)
         }
     }
 
@@ -918,14 +918,14 @@ class ProjectListViewModel @Inject constructor(
         }
     }
 
-    fun createProjectFromImport(videoUri: Uri, onCreated: (String) -> Unit) {
-        createProjectFromImports(
+    fun createProjectFromاستيراد(videoUri: Uri, onCreated: (String) -> Unit) {
+        createProjectFromاستيرادs(
             listOf(IncomingMediaItem(uri = videoUri, kind = IncomingMediaKind.VIDEO)),
             onCreated = onCreated
         )
     }
 
-    fun createProjectFromImports(items: List<IncomingMediaItem>, onCreated: (String) -> Unit) {
+    fun createProjectFromاستيرادs(items: List<IncomingMediaItem>, onCreated: (String) -> Unit) {
         val incomingItems = items.ifEmpty { return }
         viewModelScope.launch {
             val operation = beginOperation(
@@ -1006,7 +1006,7 @@ class ProjectListViewModel @Inject constructor(
         }
     }
 
-    private data class ImportedIncomingMedia(
+    private data class استيرادedIncomingMedia(
         val kind: IncomingMediaKind,
         val trackType: TrackType,
         val clip: Clip
@@ -1015,7 +1015,7 @@ class ProjectListViewModel @Inject constructor(
     private fun importIncomingMediaItems(
         incomingItems: List<IncomingMediaItem>,
         copiedManagedUris: MutableList<Uri>
-    ): List<ImportedIncomingMedia> {
+    ): List<استيرادedIncomingMedia> {
         var nextVisualStartMs = 0L
         var nextAudioStartMs = 0L
         val copies = IncomingMediaCopies(appContext, copiedManagedUris)
@@ -1047,7 +1047,7 @@ class ProjectListViewModel @Inject constructor(
             val trackType = if (item.kind == IncomingMediaKind.AUDIO) TrackType.AUDIO else TrackType.VIDEO
             val timelineStartMs = if (trackType == TrackType.AUDIO) nextAudioStartMs else nextVisualStartMs
             val sourceColorMetadata = if (trackType == TrackType.VIDEO) {
-                mediaImportEngine.inspectSourceColor(managedUri)
+                mediaاستيرادEngine.inspectSourceColor(managedUri)
             } else {
                 SourceColorMetadata()
             }
@@ -1064,7 +1064,7 @@ class ProjectListViewModel @Inject constructor(
             } else {
                 nextVisualStartMs = clip.timelineEndMs
             }
-            ImportedIncomingMedia(kind = item.kind, trackType = trackType, clip = clip)
+            استيرادedIncomingMedia(kind = item.kind, trackType = trackType, clip = clip)
         }
     }
 
@@ -1199,7 +1199,7 @@ class ProjectListViewModel @Inject constructor(
                     "Swept ${result.filesDeleted} orphan imports (${result.bytesFreed / 1024} KB)"
                 )
             }
-            val archiveResult = sweepUnreferencedArchiveImports(appContext, referenced)
+            val archiveResult = sweepUnreferencedArchiveاستيرادs(appContext, referenced)
             if (archiveResult.filesDeleted > 0) {
                 AppLog.d(
                     "ProjectListVM",
