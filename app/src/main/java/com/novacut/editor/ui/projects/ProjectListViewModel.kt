@@ -213,7 +213,7 @@ class ProjectListViewModel @Inject constructor(
         else projects.filter { it.name.contains(query, ignoreCase = true) }
 
         // Apply the chip filter after the free-text search so users can
-        // search within a subset (e.g. "Under 10 s" + search "intro").
+        // search within a subset (e.g. "أقل من 10 ثوانٍ" + search "intro").
         val now = System.currentTimeMillis()
         val filtered = when (filter) {
             ProjectFilterMode.ALL -> searched
