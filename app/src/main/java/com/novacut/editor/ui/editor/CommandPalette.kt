@@ -73,7 +73,7 @@ object CommandRegistry {
     }
 
     private fun MutableList<CommandEntry>.addEditCommands() {
-        val cat = "Edit"
+        val cat = "تعديل"
         add(CommandEntry("split", Icons.AutoMirrored.Filled.CallSplit, R.string.tool_split, cat, requiresClip = true))
         add(CommandEntry("trim", Icons.Default.ContentCut, R.string.tool_trim, cat, requiresClip = true))
         add(CommandEntry("merge", Icons.Default.Compress, R.string.tool_merge_next, cat, requiresClip = true))
@@ -97,7 +97,7 @@ object CommandRegistry {
     }
 
     private fun MutableList<CommandEntry>.addColorCommands() {
-        val cat = "Color"
+        val cat = "ألوان"
         add(CommandEntry("color_grade", Icons.Default.Palette, R.string.tool_color_grade, cat, requiresClip = true))
         add(CommandEntry("audio_norm", Icons.AutoMirrored.Filled.VolumeUp, R.string.tool_normalize_audio, cat, requiresClip = true))
     }

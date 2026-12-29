@@ -852,7 +852,7 @@
     <string name="text_editor_title">Superposición de texto</string>
     <string name="text_editor_save">Guardar</string>
     <string name="text_editor_font">fuente</string>
-    <string name="text_editor_color">Color</string>
+    <string name="text_editor_color">ألوان</string>
     <string name="text_editor_position">Posición</string>
     <string name="text_editor_enter_animation">Ingrese a la animación</string>
     <string name="text_editor_exit_animation">Salir de la animación</string>
@@ -1443,7 +1443,7 @@
     <string name="tool_tab_motion">movimiento</string>
     <string name="tool_tab_fx">divisas</string>
     <string name="tool_tab_trans">Trans</string>
-    <string name="tool_tab_color">Color</string>
+    <string name="tool_tab_color">ألوان</string>
     <string name="tool_tab_ai">IA</string>
     <string name="tool_tracked_masks">Máscaras con seguimiento</string>
     <string name="tool_tracked_mosaic_format">Mosaico de %1$s</string>
@@ -2147,7 +2147,7 @@
     <string name="panel_audio_mixer_master">MST</string>
     <string name="panel_audio_mixer_mute">m</string>
     <string name="panel_audio_mixer_solo">S</string>
-    <string name="panel_audio_mixer_fx">FX</string>
+    <string name="panel_audio_mixer_fx">مؤثرات</string>
     <string name="panel_audio_mixer_subtitle">Equilibra los canales, ajusta la posición estéreo y apila efectos en directo desde un solo lugar.</string>
     <string name="mixer_session_overview">Resumen de la sesión</string>
     <string name="mixer_selected_track_description">Ajusta %1$s %2$d con medidores en directo y ediciones de efectos debajo.</string>
@@ -2785,7 +2785,7 @@
     <string name="timeline_audio_track_initial">A</string>
     <string name="timeline_overlay_track_initial">S</string>
     <string name="timeline_text_track_initial">T</string>
-    <string name="timeline_adjustment_track_initial">FX</string>
+    <string name="timeline_adjustment_track_initial">مؤثرات</string>
     <string name="timeline_video_clip">Vídeoclip</string>
     <string name="timeline_audio_clip">Clip de audio</string>
     <string name="timeline_overlay_clip">Superposición</string>

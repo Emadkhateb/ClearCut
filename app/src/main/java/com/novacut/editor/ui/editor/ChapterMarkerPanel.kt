@@ -293,7 +293,7 @@ private fun ChapterRow(
             ) {
                 ChapterAction(
                     icon = if (isEditing) Icons.Default.Check else Icons.Default.Edit,
-                    label = if (isEditing) "حفظ" else "Edit",
+                    label = if (isEditing) "حفظ" else "تعديل",
                     accent = if (isEditing) ClearCutAccents.Green else semanticColors.subtext,
                     contentDescription = stringResource(
                         if (isEditing) R.string.cd_chapter_save else R.string.cd_chapter_edit

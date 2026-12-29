@@ -748,7 +748,7 @@
     <string name="settings_export_notifications_off_description">Exports still run, but keep ClearCut open for progress and cancel controls until notifications are enabled.</string>
     <string name="settings_export_notifications_not_required_description">This Android version does not require a runtime notification grant for export notifications.</string>
     <string name="settings_export_notifications_open">Open notification settings</string>
-    <string name="settings_timeline">Timeline</string>
+    <string name="settings_timeline">الخط الزمني</string>
     <string name="settings_timeline_description">Keep navigation, snapping, and playback feeling crisp.</string>
     <string name="settings_auto_save">حفظ تلقائي</string>
     <string name="settings_auto_save_description">الاحتفاظ بنسخة استرداد تلقائية أثناء التعديل.</string>
@@ -894,7 +894,7 @@
     <string name="text_editor_title">Text Overlay</string>
     <string name="text_editor_save">حفظ</string>
     <string name="text_editor_font">Font</string>
-    <string name="text_editor_color">Color</string>
+    <string name="text_editor_color">ألوان</string>
     <string name="text_editor_position">Position</string>
     <string name="text_editor_enter_animation">Enter Animation</string>
     <string name="text_editor_exit_animation">Exit Animation</string>
@@ -1334,7 +1334,7 @@
     <string name="projects_delete_message">Move \"%1$s\" to trash? You can restore it from Trash for 30 days.</string>
     <string name="projects_delete_cd">حذف</string>
     <string name="projects_thumbnail_cd">Project thumbnail</string>
-    <string name="projects_more_cd">More</string>
+    <string name="projects_more_cd">المزيد</string>
     <string name="projects_card_cd">Open %1$s, %2$s duration, updated %3$s</string>
     <string name="projects_just_now">Just now</string>
     <string name="projects_minutes_ago">%1$dm ago</string>
@@ -1450,7 +1450,7 @@
     <string name="editor_delete">حذف</string>
     <string name="editor_delete_selected">Delete selected</string>
     <string name="editor_cancel">إلغاء</string>
-    <string name="editor_timeline">Timeline</string>
+    <string name="editor_timeline">الخط الزمني</string>
     <string name="editor_toggle_timeline">Toggle timeline</string>
     <string name="editor_share_video">Share video</string>
     <string name="editor_share_location_failed">ClearCut couldn\'t create a secure share link for that file. Export again, then try sharing.</string>
@@ -1475,7 +1475,7 @@
     <string name="editor_home">Home</string>
     <string name="editor_undo">Undo</string>
     <string name="editor_redo">Redo</string>
-    <string name="editor_more">More</string>
+    <string name="editor_more">المزيد</string>
     <string name="editor_add_media">إضافة وسائط</string>
     <string name="editor_add_media_cd">Add media</string>
     <string name="editor_add_track">Add Track</string>
@@ -1497,7 +1497,7 @@
     <string name="editor_mode_chip_cd">Editor mode: %1$s</string>
 
     <!-- ToolPanel: Tab labels -->
-    <string name="tool_tab_edit">Edit</string>
+    <string name="tool_tab_edit">تعديل</string>
     <string name="tool_tab_audio">صوت</string>
     <string name="tool_tab_text">نص</string>
     <string name="tool_tab_effects">مؤثرات</string>
@@ -1505,9 +1505,9 @@
     <string name="tool_tab_tools">Tools</string>
     <string name="tool_tab_speed">السرعة</string>
     <string name="tool_tab_motion">Motion</string>
-    <string name="tool_tab_fx">FX</string>
+    <string name="tool_tab_fx">مؤثرات</string>
     <string name="tool_tab_trans">Trans</string>
-    <string name="tool_tab_color">Color</string>
+    <string name="tool_tab_color">ألوان</string>
     <string name="tool_tab_ai">AI</string>
     <string name="tool_tracked_masks">Tracked masks</string>
     <string name="tool_tracked_mosaic_format">%1$s Mosaic</string>
@@ -1634,7 +1634,7 @@
     <string name="tool_text_overlay_cd">Text overlay</string>
     <string name="tool_text_overlays_description">Tap an overlay to refine its copy or timing.</string>
     <string name="tool_text_overlays_count">%1$d items</string>
-    <string name="tool_edit">Edit</string>
+    <string name="tool_edit">تعديل</string>
     <string name="tool_delete">حذف</string>
     <string name="panel_effects_subtitle">Layer tasteful looks, filters, and stylized treatments.</string>
     <string name="panel_effects_categories">Categories</string>
@@ -2273,7 +2273,7 @@
     <string name="panel_audio_mixer_master">MST</string>
     <string name="panel_audio_mixer_mute">M</string>
     <string name="panel_audio_mixer_solo">S</string>
-    <string name="panel_audio_mixer_fx">FX</string>
+    <string name="panel_audio_mixer_fx">مؤثرات</string>
     <string name="panel_audio_mixer_subtitle">Balance channels, shape stereo placement, and stack live FX from one stage.</string>
     <string name="mixer_session_overview">Session overview</string>
     <string name="mixer_selected_track_description">Fine-tune %1$s %2$d with live metering and effect edits below.</string>
@@ -2712,7 +2712,7 @@
     <string name="settings_show_waveforms_desc">Display audio waveforms on timeline clips</string>
     <string name="settings_snap_beat">Snap to Beat</string>
     <string name="settings_snap_beat_desc">Snap clip edges to detected beat markers</string>
-    <string name="settings_snap_markers">Snap to Markers</string>
+    <string name="settings_snap_markers">محاذاة مع العلامات</string>
     <string name="settings_snap_markers_desc">Snap clip edges to timeline markers</string>
     <string name="settings_default_track_height">Default Track Height</string>
     <string name="settings_default_track_height_description">Choose how roomy new tracks should feel.</string>
@@ -2737,7 +2737,7 @@
     <!-- ChapterMarkerPanel — v3.13.0 -->
     <string name="chapter_description">Chapters are embedded in MP4 exports for YouTube navigation</string>
     <string name="cd_chapter_save">حفظ</string>
-    <string name="cd_chapter_edit">Edit</string>
+    <string name="cd_chapter_edit">تعديل</string>
     <string name="cd_chapter_delete">حذف</string>
 
     <!-- AutoEditPanel — v3.13.0 InfoCard labels -->
@@ -2796,7 +2796,7 @@
     <!-- CaptionEditorPanel -->
     <string name="cd_caption_auto">Auto Caption</string>
     <string name="caption_word_count">%1$d words</string>
-    <string name="cd_caption_edit">Edit</string>
+    <string name="cd_caption_edit">تعديل</string>
 
     <!-- AudioMixerPanel -->
     <string name="mixer_effects_track">Effects: %1$s Track %2$d</string>
@@ -2966,8 +2966,8 @@
 
     <!-- Timeline -->
     <string name="cd_toggle_waveform">Toggle waveform</string>
-    <string name="timeline_title">Timeline</string>
-    <string name="timeline_mode_arrange">Arrange</string>
+    <string name="timeline_title">الخط الزمني</string>
+    <string name="timeline_mode_arrange">ترتيب</string>
     <string name="timeline_mode_trim">قص</string>
     <string name="timeline_select_range">Select mute range</string>
     <string name="timeline_cancel_range_selection">Cancel range selection</string>
@@ -2981,7 +2981,7 @@
         <item quantity="other">%1$d markers</item>
         <item quantity="many">%1$d markers</item>
     </plurals>
-    <string name="timeline_tracks_label">Tracks</string>
+    <string name="timeline_tracks_label">المسارات</string>
     <plurals name="timeline_clip_count">
         <item quantity="one">%1$d clip</item>
         <item quantity="other">%1$d clips</item>
@@ -2992,7 +2992,7 @@
     <string name="timeline_hidden_short">Hidden</string>
     <string name="timeline_track_empty">No clips on this track yet</string>
     <string name="timeline_track_empty_compact">No clips yet</string>
-    <string name="timeline_text_track_empty">No text yet. Add some from Text, then Add Text</string>
+    <string name="timeline_text_track_empty">لا توجد نصوص بعد. أضف نصاً من قائمة نص في الأسفل.</string>
     <string name="timeline_text_track_empty_compact">No text yet</string>
     <string name="timeline_toggle_visibility">Toggle track visibility</string>
     <string name="timeline_toggle_mute">Toggle track mute</string>
@@ -3007,7 +3007,7 @@
     <string name="timeline_audio_track_initial">A</string>
     <string name="timeline_overlay_track_initial">O</string>
     <string name="timeline_text_track_initial">T</string>
-    <string name="timeline_adjustment_track_initial">FX</string>
+    <string name="timeline_adjustment_track_initial">مؤثرات</string>
     <string name="timeline_video_clip">Video Clip</string>
     <string name="timeline_audio_clip">Audio Clip</string>
     <string name="timeline_overlay_clip">طبقة إضافية</string>

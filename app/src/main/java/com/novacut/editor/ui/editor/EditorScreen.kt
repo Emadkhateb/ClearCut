@@ -850,7 +850,7 @@ fun EditorScreen(
                             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 Text("Source", color = PinnacleStudioColors.TextSecondary, fontSize = 10.sp)
                                 Text(
-                                    "Timeline",
+                                    "الخط الزمني",
                                     color = PinnacleStudioColors.AccentOrange,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold

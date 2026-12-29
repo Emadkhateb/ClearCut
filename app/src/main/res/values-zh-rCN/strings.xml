@@ -2779,7 +2779,7 @@
     <string name="timeline_audio_track_initial">A</string>
     <string name="timeline_overlay_track_initial">O</string>
     <string name="timeline_text_track_initial">T</string>
-    <string name="timeline_adjustment_track_initial">FX</string>
+    <string name="timeline_adjustment_track_initial">مؤثرات</string>
     <string name="timeline_video_clip">视频片段</string>
     <string name="timeline_audio_clip">音频片段</string>
     <string name="timeline_overlay_clip">叠加片段</string>
