@@ -2094,14 +2094,12 @@ private suspend fun callGeminiSmartEdit(apiKey: String, userPrompt: String): Str
             connectTimeout = 15000
             readTimeout = 20000
         }
-        val systemInstruction = "أنت مساعد مونتاج فيديو محترف لتطبيق ClearCut. أجب باللغة العربية الفصحى المختصرة والعملية في 4 نقاط واضحة: 1- الإيقاع والقص، 2- حركة الكاميرا والتكبير، 3- أسلوب الترجمة والنصوص، 4- المؤثرات الصوتية والألوان المناسبة."
+        val sys = "أنت مساعد مونتاج فيديو محترف. أجب بالعربية الفصحى المختصرة في 4 نقاط: 1- الإيقاع والقص، 2- حركة الكاميرا والتكبير، 3- أسلوب الترجمة، 4- المؤثرات الصوتية والألوان."
         val body = JSONObject().apply {
             put("contents", JSONArray().apply {
                 put(JSONObject().apply {
                     put("parts", JSONArray().apply {
-                        put(JSONObject().put("text", "$systemInstruction
-
-طلب المستخدم: $userPrompt"))
+                        put(JSONObject().put("text", sys + " | الطلب: " + userPrompt))
                     })
                 })
             })
@@ -2111,17 +2109,11 @@ private suspend fun callGeminiSmartEdit(apiKey: String, userPrompt: String): Str
         val stream = if (code in 200..299) conn.inputStream else conn.errorStream
         val responseText = stream.bufferedReader().use { it.readText() }
         if (code in 200..299) {
-            val json = JSONObject(responseText)
-            json.getJSONArray("candidates")
-                .getJSONObject(0)
-                .getJSONObject("content")
-                .getJSONArray("parts")
-                .getJSONObject(0)
-                .getString("text")
+            JSONObject(responseText).getJSONArray("candidates").getJSONObject(0).getJSONObject("content").getJSONArray("parts").getJSONObject(0).getString("text")
         } else {
             "تعذر الاتصال بـ Gemini API (رمز $code). تأكد من صحة المفتاح."
         }
     } catch (e: Exception) {
-        "حدث خطأ في الاتصال: ${e.localizedMessage ?: "تحقق من الإنترنت"}"
+        "حدث خطأ في الاتصال: " + (e.localizedMessage ?: "تحقق من الإنترنت")
     }
 }
