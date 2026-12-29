@@ -14,11 +14,11 @@ data class ProjectTemplate(
 )
 
 enum class TemplateCategory(val displayName: String) {
-    VLOG("Vlog"),
-    TUTORIAL("Tutorial"),
+    VLOG("مدونة فيديو"),
+    TUTORIAL("شرح تعليمي"),
     SHORT_FORM("Short Form"),
-    CINEMATIC("Cinematic"),
-    SLIDESHOW("Slideshow"),
+    CINEMATIC("سينمائي"),
+    SLIDESHOW("عرض شرائح"),
     PROMO("Promo"),
     BLANK("Blank")
 }

@@ -104,7 +104,7 @@ val builtInTextTemplates = listOf(
         durationMs = 3000L
     ),
     TextTemplate(
-        id = "tc_cinematic", name = "Cinematic",
+        id = "tc_cinematic", name = "سينمائي",
         category = TextTemplateCategory.TITLE_CARD,
         layers = listOf(
             TextOverlay(text = "CINEMATIC", fontSize = 48f, color = 0xFFF9E2AF, bold = true,

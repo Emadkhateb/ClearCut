@@ -1625,7 +1625,7 @@ private fun PinnacleMediaLibraryPanel(
     val toolTiles = remember(selectedTab) {
         when (selectedTab) {
             PinnacleMediaTab.MEDIA -> listOf(
-                PinnacleToolTile("Add Media", "Import", Icons.Default.Add, PinnacleStudioColors.AccentOrange, "add_media"),
+                PinnacleToolTile("Add Media", "استيراد", Icons.Default.Add, PinnacleStudioColors.AccentOrange, "add_media"),
                 PinnacleToolTile("Media Manager", "Project", Icons.Default.Folder, PinnacleStudioColors.ClipVideoBlue, "media_manager"),
                 PinnacleToolTile("PIP Layout", "طبقة إضافية", Icons.Default.Layers, PinnacleStudioColors.ClipVideoBlue, "pip", requiresClip = true, disabledActionId = "pip_disabled"),
                 PinnacleToolTile("Transform", "Scale / Pos", Icons.Default.Crop, PinnacleStudioColors.ClipVideoBlue, "transform"),

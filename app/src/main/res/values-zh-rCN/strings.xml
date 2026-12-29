@@ -1342,7 +1342,7 @@
     <string name="template_blank_name">空白项目</string>
     <string name="template_blank_desc">从零开始</string>
     <string name="template_blank_duration">不限</string>
-    <string name="template_vlog_name">Vlog</string>
+    <string name="template_vlog_name">مدونة فيديو</string>
     <string name="template_vlog_desc">口播搭配 B-roll 插入镜头</string>
     <string name="template_vlog_duration">5-15 分钟</string>
     <string name="template_tutorial_name">教程</string>
@@ -1351,7 +1351,7 @@
     <string name="template_short_tiktok_name">短视频 / TikTok</string>
     <string name="template_short_tiktok_desc">竖屏短视频内容</string>
     <string name="template_short_tiktok_duration">15-60 秒</string>
-    <string name="template_reel_name">Instagram Reel</string>
+    <string name="template_reel_name">انستغرام ريلز</string>
     <string name="template_reel_desc">带音乐的竖屏短片</string>
     <string name="template_reel_duration">15-90 秒</string>
     <string name="template_cinematic_name">电影感</string>

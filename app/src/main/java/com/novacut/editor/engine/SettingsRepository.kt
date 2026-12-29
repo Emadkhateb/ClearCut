@@ -32,7 +32,7 @@ data class AppSettings(
     val autoSaveEnabled: Boolean = true,
     val autoSaveIntervalSec: Int = 60,
     val proxyResolution: ProxyResolution = ProxyResolution.QUARTER,
-    val editorMode: String = "Pro",
+    val editorMode: String = "احترافي",
     val hapticEnabled: Boolean = true,
     val showWaveforms: Boolean = true,
     val defaultTrackHeight: Int = 64,
@@ -138,8 +138,8 @@ internal fun mapPreferencesToAppSettings(prefs: Preferences): AppSettings = AppS
     proxyResolution = prefs[SettingsPreferenceKeys.PROXY_RES]?.enumOrNull<ProxyResolution>()
         ?: ProxyResolution.QUARTER,
     editorMode = prefs[SettingsPreferenceKeys.EDITOR_MODE]
-        ?.takeIf { it == "Easy" || it == "Pro" }
-        ?: "Pro",
+        ?.takeIf { it == "Easy" || it == "احترافي" }
+        ?: "احترافي",
     hapticEnabled = prefs[SettingsPreferenceKeys.HAPTIC_ENABLED] ?: true,
     showWaveforms = prefs[SettingsPreferenceKeys.SHOW_WAVEFORMS] ?: true,
     defaultTrackHeight = prefs[SettingsPreferenceKeys.DEFAULT_TRACK_HEIGHT]?.takeIf { it in 48..120 } ?: 64,
@@ -290,7 +290,7 @@ class SettingsRepository internal constructor(
 
     suspend fun updateEditorMode(mode: String) {
         val normalized = when (mode) {
-            "Easy", "Pro" -> mode
+            "Easy", "احترافي" -> mode
             else -> return
         }
         dataStore.edit { it[SettingsPreferenceKeys.EDITOR_MODE] = normalized }

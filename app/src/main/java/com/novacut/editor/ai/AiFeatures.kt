@@ -1190,7 +1190,7 @@ class AiFeatures @Inject constructor(
                 avgTemp > 0.15f && avgSat > 0.35f -> "Warm Cinematic"
                 avgLum < 0.35f -> "Moody"
                 avgSat > 0.4f -> "Vibrant Film"
-                else -> "Cinematic"
+                else -> "سينمائي"
             }
 
             StyleTransferResult(

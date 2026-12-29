@@ -119,7 +119,7 @@ fun SettingsScreen(
     val context = LocalContext.current
     val editorModeOptions = listOf(
         SettingsEditorModeOption("Easy", stringResource(R.string.settings_mode_easy)),
-        SettingsEditorModeOption("Pro", stringResource(R.string.settings_mode_pro))
+        SettingsEditorModeOption("احترافي", stringResource(R.string.settings_mode_pro))
     )
     val selectedEditorMode = selectedEditorModeOption(settings.editorMode, editorModeOptions)
     val thumbnailCacheSizes = remember(context) {

@@ -525,7 +525,7 @@ data class AiSuggestion(
 )
 
 enum class EditorMode(val label: String) {
-    EASY("Easy"), PRO("Pro")
+    EASY("Easy"), PRO("احترافي")
 }
 
 enum class EditorTool(val displayName: String) {

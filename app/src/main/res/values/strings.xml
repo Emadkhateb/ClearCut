@@ -23,7 +23,7 @@
     <string name="cut_list_range_out">%1$s ▸ out</string>
     <string name="cut_list_paste_title">Paste cut list</string>
     <string name="cut_list_paste_hint">One per line: 0:10 - 0:15 Label, or 1:23 Marker</string>
-    <string name="cut_list_paste_apply">Import</string>
+    <string name="cut_list_paste_apply">استيراد</string>
 
     <!-- Common -->
     <string name="close">Close</string>
@@ -725,7 +725,7 @@
 
     <!-- SettingsScreen -->
     <string name="settings_title">الإعدادات</string>
-    <string name="settings_subtitle">Make ClearCut work your way.</string>
+    <string name="settings_subtitle">خصّص التطبيق ليناسب أسلوب عملك.</string>
     <string name="settings_export_defaults">Export Defaults</string>
     <string name="settings_export_defaults_description">Choose the defaults ClearCut reaches for when you start a new export.</string>
     <string name="settings_default_resolution">الدقة الافتراضية</string>
@@ -751,11 +751,11 @@
     <string name="settings_timeline">Timeline</string>
     <string name="settings_timeline_description">Keep navigation, snapping, and playback feeling crisp.</string>
     <string name="settings_auto_save">حفظ تلقائي</string>
-    <string name="settings_auto_save_description">Keep a fresh recovery copy while you edit.</string>
-    <string name="settings_auto_save_interval">Auto-save interval</string>
-    <string name="settings_proxy_resolution">Proxy Resolution</string>
-    <string name="settings_proxy_resolution_description">Controls how lightweight generated proxy media should be.</string>
-    <string name="settings_enable_proxy">Enable Proxy Editing</string>
+    <string name="settings_auto_save_description">الاحتفاظ بنسخة استرداد تلقائية أثناء التعديل.</string>
+    <string name="settings_auto_save_interval">مدة الحفظ التلقائي</string>
+    <string name="settings_proxy_resolution">دقة المعاينة السريعة</string>
+    <string name="settings_proxy_resolution_description">تتحكم في خفة وسرعة معاينة الفيديوهات الثقيلة.</string>
+    <string name="settings_enable_proxy">تفعيل المعاينة السريعة</string>
     <string name="settings_enable_proxy_description">Use lighter preview media when timelines start to feel heavy.</string>
     <string name="settings_ai_models">AI Models</string>
     <string name="settings_ai_models_description">Manage downloaded AI models for on-device processing.</string>
@@ -783,7 +783,7 @@
     <string name="settings_model_downloading">Downloading</string>
     <string name="settings_model_error">Needs attention</string>
     <string name="settings_model_offline_description">Connect to the internet to download this model.</string>
-    <string name="settings_tutorial">Tutorial</string>
+    <string name="settings_tutorial">شرح تعليمي</string>
     <string name="settings_tutorial_description">Replay the editor walkthrough whenever you need a refresher.</string>
     <string name="settings_replay_tutorial">Replay Editor Walkthrough</string>
     <string name="settings_replay_tutorial_row_description">Open the guided editor walkthrough now.</string>
@@ -1299,8 +1299,8 @@
     <string name="project_filter_empty">No clips</string>
     <string name="projects_no_matching">No matching projects</string>
     <string name="projects_no_projects_yet">No projects yet</string>
-    <string name="projects_ready_title">Your next cut starts here</string>
-    <string name="projects_ready_body">Private, local editing that stays out of your way.</string>
+    <string name="projects_ready_title">ابدأ مونتاجك الاحترافي من هنا</string>
+    <string name="projects_ready_body">مونتاج سريع ومحلي بالكامل بخصوصية تامة.</string>
     <string name="projects_create_first">Create First Project</string>
     <string name="projects_try_different_search">Try another keyword or clear the filter to bring every project back.</string>
     <string name="projects_no_filter_results">No projects for %1$s</string>
@@ -1322,7 +1322,7 @@
     <string name="projects_render_ready_title">Ready to render</string>
     <string name="projects_render_ready_value">%1$s · %2$s · %3$dfps</string>
     <string name="projects_render_ready_body">%1$d starter paths with share-ready defaults.</string>
-    <string name="projects_new_project">New project</string>
+    <string name="projects_new_project">مشروع جديد</string>
     <string name="projects_duplicate">Duplicate</string>
     <string name="projects_rename">Rename</string>
     <string name="projects_rename_title">Rename Project</string>
@@ -1374,8 +1374,8 @@
     <string name="project_template_import_incompatible">Template needs a newer ClearCut version or unsupported tools.</string>
     <string name="project_template_import_invalid">Template file is not readable.</string>
     <string name="project_template_import_too_large">Template file is too large.</string>
-    <string name="project_document_import_confirm">Import</string>
-    <string name="projects_open_fcpxml_bundle_folder">Open a Final Cut bundle folder</string>
+    <string name="project_document_import_confirm">استيراد</string>
+    <string name="projects_open_fcpxml_bundle_folder">فتح مجلد مشروع جاهز</string>
     <string name="project_document_import_failed">Document import failed</string>
     <string name="project_timeline_import_failed">Couldn\'t make a project from this timeline</string>
     <string name="project_document_edl_frame_rate">EDL frame rate</string>
@@ -1401,31 +1401,31 @@
     <string name="template_my_templates_description">Saved setups stay here so you can reuse your favorite structure in new edits.</string>
     <string name="template_saved_empty_title">No saved templates yet</string>
     <string name="template_saved_empty_body">Save a project as a template to keep favorite track layouts, aspect ratios, and starter overlays ready.</string>
-    <string name="template_blank_name">Blank Project</string>
+    <string name="template_blank_name">مشروع فارغ</string>
     <string name="template_blank_desc">Start from scratch</string>
     <string name="template_blank_duration">Any</string>
-    <string name="template_vlog_name">Vlog</string>
+    <string name="template_vlog_name">مدونة فيديو</string>
     <string name="template_vlog_desc">Talk to camera with B-roll cutaways</string>
     <string name="template_vlog_duration">5-15 min</string>
-    <string name="template_tutorial_name">Tutorial</string>
+    <string name="template_tutorial_name">شرح تعليمي</string>
     <string name="template_tutorial_desc">Screen recording with voiceover</string>
     <string name="template_tutorial_duration">5-30 min</string>
-    <string name="template_short_tiktok_name">Short / TikTok</string>
+    <string name="template_short_tiktok_name">شورتس / تيك توك</string>
     <string name="template_short_tiktok_desc">Vertical short-form content</string>
     <string name="template_short_tiktok_duration">15-60s</string>
-    <string name="template_reel_name">Instagram Reel</string>
+    <string name="template_reel_name">انستغرام ريلز</string>
     <string name="template_reel_desc">Vertical reel with music</string>
     <string name="template_reel_duration">15-90s</string>
-    <string name="template_cinematic_name">Cinematic</string>
+    <string name="template_cinematic_name">سينمائي</string>
     <string name="template_cinematic_desc">Widescreen cinematic look</string>
     <string name="template_cinematic_duration">2-10 min</string>
-    <string name="template_slideshow_name">Slideshow</string>
+    <string name="template_slideshow_name">عرض شرائح</string>
     <string name="template_slideshow_desc">Photo slideshow with music</string>
     <string name="template_slideshow_duration">1-5 min</string>
-    <string name="template_promo_name">Promo / Ad</string>
+    <string name="template_promo_name">إعلان ترويجي</string>
     <string name="template_promo_desc">Product or service promotion</string>
     <string name="template_promo_duration">15-60s</string>
-    <string name="template_square_name">Square (Social)</string>
+    <string name="template_square_name">مربع (تواصل اجتماعي)</string>
     <string name="template_square_desc">1:1 for Instagram/Facebook</string>
     <string name="template_square_duration">15-60s</string>
     <string name="template_tracks_format">%1$d tracks</string>
@@ -1673,7 +1673,7 @@
     <string name="crop_preset_platform_instagram_portrait">Instagram Portrait</string>
     <string name="crop_preset_platform_classic">Classic</string>
     <string name="crop_preset_platform_portrait_classic">Portrait Classic</string>
-    <string name="crop_preset_platform_cinematic">Cinematic</string>
+    <string name="crop_preset_platform_cinematic">سينمائي</string>
     <string name="panel_transition_subtitle">Blend between shots with transitions that feel intentional.</string>
     <string name="panel_transition_none_selected">No transition selected</string>
     <string name="panel_transition_active">Transition live</string>
@@ -2719,7 +2719,7 @@
     <string name="settings_default_mode">Default Mode</string>
     <string name="settings_default_mode_description">Pick the editing depth ClearCut opens with.</string>
     <string name="settings_mode_easy">Easy</string>
-    <string name="settings_mode_pro">Pro</string>
+    <string name="settings_mode_pro">احترافي</string>
     <string name="settings_haptic_feedback">Haptic Feedback</string>
     <string name="settings_haptic_desc">Vibrate on timeline snap and clip selection</string>
     <string name="settings_confirm_delete">Confirm Before Delete</string>
@@ -2903,7 +2903,7 @@
     <string name="keyframe_preset_drift">Drift</string>
     <string name="keyframe_preset_spin">Spin 360</string>
     <string name="keyframe_preset_zoom">Zoom In/Out</string>
-    <string name="keyframe_preset_group_cinematic">Cinematic</string>
+    <string name="keyframe_preset_group_cinematic">سينمائي</string>
     <string name="keyframe_preset_group_fades">Fades</string>
     <string name="keyframe_preset_group_emphasis">Emphasis</string>
     <string name="speed_preset_group_ramps">Ramps</string>
@@ -3085,7 +3085,7 @@
     <string name="cd_reset">Reset</string>
     <string name="cd_close_color_grading">Close color grading</string>
     <string name="cd_remove_lut">Remove LUT</string>
-    <string name="cd_import_lut">Import</string>
+    <string name="cd_import_lut">استيراد</string>
 
     <!-- MaskEditorPanel -->
     <string name="cd_add_mask">Add Mask</string>
