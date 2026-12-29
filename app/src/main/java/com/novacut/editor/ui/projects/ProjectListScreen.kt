@@ -1,5 +1,7 @@
 package com.novacut.editor.ui.projects
 
+import androidx.compose.foundation.BorderStroke
+
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
