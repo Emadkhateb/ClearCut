@@ -173,7 +173,7 @@ fun MediaPickerSheet(
         sequenceOrder = MediaSequenceOrder.CAPTURE_TIME
         sequencePersistedUris = emptySet()
         coroutineScope.launch(NonCancellable + Dispatchers.IO) {
-            // releasePersistedReadPermissions(context, persistedUris)
+            releasePersistedReadPermissions(context, persistedUris)
         }
         sequenceDragPermissions?.release()
         sequenceDragPermissions = null
@@ -186,7 +186,7 @@ fun MediaPickerSheet(
     ) {
         if (uris.isEmpty()) {
             coroutineScope.launch(NonCancellable + Dispatchers.IO) {
-                // releasePersistedReadPermissions(context, persistedUris)
+                releasePersistedReadPermissions(context, persistedUris)
             }
             dragPermissions?.release()
             return
@@ -226,7 +226,7 @@ fun MediaPickerSheet(
             } finally {
                 if (!retainedPermissions) {
                     withContext(NonCancellable + Dispatchers.IO) {
-                        // releasePersistedReadPermissions(context, persistedUris)
+                        releasePersistedReadPermissions(context, persistedUris)
                     }
                     dragPermissions?.release()
                 }
@@ -284,7 +284,7 @@ fun MediaPickerSheet(
                 }
             } finally {
                 withContext(NonCancellable + Dispatchers.IO) {
-                    // releasePersistedReadPermissions(context, persistedUris)
+                    releasePersistedReadPermissions(context, persistedUris)
                 }
                 dragPermissions?.release()
             }
@@ -438,7 +438,7 @@ fun MediaPickerSheet(
                 val mimeType = context.contentResolver.getType(uri).orEmpty()
                 if (!mimeType.startsWith("audio/") && mimeType != "application/ogg") {
                     if (persisted) {
-                        // releasePersistedReadPermissions(context, listOf(uri))
+                        releasePersistedReadPermissions(context, listOf(uri))
                     }
                     permissionMessage = audioOnly
                     return@rememberLauncherForActivityResult
@@ -987,7 +987,7 @@ private fun releasePersistedReadPermission(
     }
 }
 
-private fun // releasePersistedReadPermissions(
+private fun releasePersistedReadPermissions(
     context: android.content.Context,
     uris: Iterable<Uri>,
 ) {
